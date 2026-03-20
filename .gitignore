@@ -7,3 +7,9 @@
 /violence_data
 /God's Eye/notifications.json
 /God's Eye/cameras.json
+/camera/__pycache__
+/core/__pycache__
+/notifications/__pycache__
+/threats/__pycache__
+/api/__pycache__
+/.gitignore
