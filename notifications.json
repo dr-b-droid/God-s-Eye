@@ -1,0 +1,11 @@
+{
+  "telegram": {
+    "enabled": true,
+    "token": "8429973239:AAF842O4UXTdnM56xcNVS7vCCFF2q3wDgIM",
+    "chat_id": "8505633135",
+    "send_snapshot": true,
+    "send_video": true,
+    "notify_violence": true,
+    "notify_fire": true
+  }
+}

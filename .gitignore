@@ -1,10 +1,9 @@
 
-/violence_data
-/test
-/python
-/files
-/Fight-Violence-detection-yolov8-main
-/env
-/data
+/threat_data
+/yolomodels
+/.vscode
 /__pycache__
-/cameras.json
+/package.json
+/violence_data
+/God's Eye/notifications.json
+/God's Eye/cameras.json

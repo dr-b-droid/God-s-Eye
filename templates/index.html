@@ -20,7 +20,7 @@
             <!-- icône injectée dynamiquement -->
         </div>
         <div class="threat-banner-content">
-            <div class="threat-banner-title" id="threat-banner-title">MENACE DÉTECTÉE</div>
+            <div class="threat-banner-title" id="threat-banner-title">MENACE DETECTEE</div>
             <div class="threat-banner-info">
                 Caméra&nbsp;<strong id="threat-banner-cam">—</strong>
                 &nbsp;·&nbsp;<span id="threat-banner-time">—</span>
@@ -103,7 +103,7 @@
         <div class="header-status">
             <div class="sys-clock" id="sys-clock">--:--:--</div>
             <div class="sys-badge" id="sys-status-badge">
-                <span class="sys-dot"></span>
+                <span class="sys-dot"></span> 
                 <span id="sys-status-text">STANDBY</span>
             </div>
         </div>
@@ -125,7 +125,7 @@
                         <circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/>
                         <circle cx="12.5" cy="5" r="1" fill="currentColor"/>
                     </svg>
-                    <span id="cam-count">0</span>&nbsp;CAMÉRA(S) ACTIVE(S)
+                    <span id="cam-count">0</span>&nbsp;CAMERA(S) ACTIVE(S)
                 </span>
                 <div class="layout-switcher">
                     <button class="layout-btn active" data-layout="1" title="1 caméra">
@@ -250,11 +250,11 @@
             <!-- Charts -->
             <div class="charts-row">
                 <div class="chart-panel">
-                    <div class="chart-header"><span class="chart-title">Détections par Classe</span><span class="chart-tag">TEMPS RÉEL</span></div>
+                    <div class="chart-header"><span class="chart-title">Détections par Classe</span><span class="chart-tag">TEMPS REEL</span></div>
                     <div class="chart-wrap"><canvas id="detections-chart"></canvas></div>
                 </div>
                 <div class="chart-panel">
-                    <div class="chart-header"><span class="chart-title">Activité — Historique</span><span class="chart-tag">DERNIÈRES ENTRÉES</span></div>
+                    <div class="chart-header"><span class="chart-title">Activité — Historique</span><span class="chart-tag">DERNIÈRES ENTREES</span></div>
                     <div class="chart-wrap"><canvas id="history-chart"></canvas></div>
                 </div>
             </div>
@@ -324,7 +324,7 @@
 
             <!-- Modèles de menace actifs -->
             <div class="config-group">
-                <div class="config-group-label">MODÈLES DE DÉTECTION ACTIFS</div>
+                <div class="config-group-label">MODÈLES DE DETECTION ACTIFS</div>
                 <div class="config-panel threat-models-info">
                     <div class="threat-model-row">
                         <div class="threat-model-icon threat-model-icon-violence">
@@ -357,7 +357,7 @@
 
             <!-- Paramètres d'inférence -->
             <div class="config-group">
-                <div class="config-group-label">PARAMÈTRES D'INFÉRENCE</div>
+                <div class="config-group-label">PARAMÈTRES D'INFERENCE</div>
                 <div class="config-panel">
                     <div class="form-row">
                         <label class="form-label" for="conf-threshold">
@@ -377,7 +377,7 @@
                             <option value="192">192 px — Ultra rapide (GPU faible)</option>
                             <option value="256">256 px — Très rapide</option>
                             <option value="320" selected>320 px — Rapide ✦ Recommandé</option>
-                            <option value="416">416 px — Équilibré</option>
+                            <option value="416">416 px — Equilibré</option>
                             <option value="640">640 px — Précis (GPU puissant)</option>
                         </select>
                         <p class="form-hint">Résolution d'entrée du réseau de neurones. 320 px est ×2 plus rapide que 640 px.</p>
@@ -406,7 +406,7 @@
 
             <!-- Paramètres caméra -->
             <div class="config-group">
-                <div class="config-group-label">PARAMÈTRES CAMÉRA</div>
+                <div class="config-group-label">PARAMÈTRES CAMERA</div>
                 <div class="config-panel">
                     <div class="form-row">
                         <label class="form-label" for="resolution">Résolution</label>
@@ -420,11 +420,135 @@
                     <div class="form-row">
                         <label class="form-label" for="fps-limit">Limite FPS</label>
                         <select id="fps-limit" class="form-control">
-                            <option value="15">15 FPS — Économique</option>
+                            <option value="15">15 FPS — Economique</option>
                             <option value="30" selected>30 FPS — Standard</option>
                             <option value="60">60 FPS — Fluide</option>
                         </select>
                     </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════
+                 NOTIFICATIONS TELEGRAM
+                 ═══════════════════════════════════════ -->
+            <div class="config-group">
+                <div class="config-group-label">NOTIFICATIONS À DISTANCE</div>
+                <div class="config-panel notif-panel">
+
+                    <!-- En-tête avec badge statut -->
+                    <div class="notif-header">
+                        <div class="notif-header-left">
+                            <div class="notif-icon">
+                                <svg viewBox="0 0 20 20" fill="none">
+                                    <path d="M18 3L8.5 10.5M18 3L12 17L8.5 10.5M18 3L2 8.5L8.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="notif-title">Telegram Bot</div>
+                                <div class="notif-sub">Alertes instantanées avec snapshot et clip vidéo</div>
+                            </div>
+                        </div>
+                        <span class="notif-status-badge inactive" id="tg-status-badge">INACTIF</span>
+                    </div>
+
+                    <!-- Activation -->
+                    <div class="form-row">
+                        <label class="form-label toggle-label">
+                            <span>Activer les notifications Telegram</span>
+                            <div class="toggle-wrap">
+                                <input type="checkbox" id="tg-enabled">
+                                <span class="toggle-slider"></span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Credentials -->
+                    <div class="notif-credentials">
+                        <div class="form-row">
+                            <label class="form-label" for="tg-token">
+                                Token du Bot
+                                <a class="form-link" href="https://t.me/BotFather" target="_blank" rel="noopener">Obtenir via @BotFather ↗</a>
+                            </label>
+                            <input type="password" id="tg-token" class="form-control"
+                                   placeholder="123456789:ABCDefGhIJKlmNoPQRstuVWxyZ" disabled>
+                            <p class="form-hint">Créez un bot avec @BotFather sur Telegram et copiez le token ici.</p>
+                        </div>
+                        <div class="form-row">
+                            <label class="form-label" for="tg-chat-id">
+                                Chat ID
+                                <a class="form-link" href="https://t.me/userinfobot" target="_blank" rel="noopener">Obtenir via @userinfobot ↗</a>
+                            </label>
+                            <input type="text" id="tg-chat-id" class="form-control"
+                                   placeholder="-100123456789 ou 123456789" disabled>
+                            <p class="form-hint">ID de votre compte, groupe ou canal. Préfixe -100 pour les groupes/canaux.</p>
+                        </div>
+                    </div>
+
+                    <!-- Préférences d'envoi -->
+                    <div class="notif-prefs-grid">
+                        <div class="notif-pref-title">Contenu envoyé</div>
+                        <label class="notif-pref-item">
+                            <div class="toggle-wrap">
+                                <input type="checkbox" id="tg-send-snapshot" checked disabled>
+                                <span class="toggle-slider"></span>
+                            </div>
+                            <span>
+                                <div class="notif-pref-label">Snapshot</div>
+                                <div class="notif-pref-hint">Photo de la frame d'alerte</div>
+                            </span>
+                        </label>
+                        <label class="notif-pref-item">
+                            <div class="toggle-wrap">
+                                <input type="checkbox" id="tg-send-video" checked disabled>
+                                <span class="toggle-slider"></span>
+                            </div>
+                            <span>
+                                <div class="notif-pref-label">Clip vidéo</div>
+                                <div class="notif-pref-hint">Séquence de ~3 s après l'alerte</div>
+                            </span>
+                        </label>
+                        <div class="notif-pref-title" style="margin-top:10px">Types de menaces</div>
+                        <label class="notif-pref-item">
+                            <div class="toggle-wrap">
+                                <input type="checkbox" id="tg-notify-violence" checked disabled>
+                                <span class="toggle-slider"></span>
+                            </div>
+                            <span>
+                                <div class="notif-pref-label">Violence</div>
+                                <div class="notif-pref-hint"> Alerte rouge</div>
+                            </span>
+                        </label>
+                        <label class="notif-pref-item">
+                            <div class="toggle-wrap">
+                                <input type="checkbox" id="tg-notify-fire" checked disabled>
+                                <span class="toggle-slider"></span>
+                            </div>
+                            <span>
+                                <div class="notif-pref-label">Incendie / Fumée</div>
+                                <div class="notif-pref-hint">Alerte orange</div>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Résultat du test -->
+                    <div class="notif-test-result" id="tg-test-result" style="display:none"></div>
+
+                    <!-- Actions du panneau -->
+                    <div class="notif-actions">
+                        <button class="btn btn-ghost" id="btn-test-telegram" disabled>
+                            <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M14 2L6.5 8M14 2L9 14L6.5 8M14 2L2 6.5L6.5 8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                            </svg>
+                            Tester la connexion
+                        </button>
+                        <button class="btn btn-primary" id="btn-save-telegram">
+                            <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M13 11v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Sauvegarder
+                        </button>
+                    </div>
+
                 </div>
             </div>
 
@@ -474,7 +598,7 @@
                 </svg>
                 Capture
             </button>
-            <button class="cam-viewer-btn cam-viewer-close" id="cam-viewer-close" title="Fermer (Échap)">
+            <button class="cam-viewer-btn cam-viewer-close" id="cam-viewer-close" title="Fermer (Echap)">
                 <svg viewBox="0 0 16 16" fill="none">
                     <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
@@ -496,14 +620,14 @@
                     <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.3"/>
                     <circle cx="6" cy="6" r="2" fill="currentColor"/>
                 </svg>
-                DÉTECTIONS EN TEMPS RÉEL
+                DETECTIONS EN TEMPS REEL
             </span>
             <span class="cam-viewer-footer-dets" id="cam-viewer-dets">—</span>
         </div>
     </div>
 </div>
 
-<!-- ── MODAL AJOUT CAMÉRA ── -->
+<!-- ── MODAL AJOUT CAMERA ── -->
 <div class="modal-overlay" id="modal-overlay">
     <div class="modal">
         <div class="modal-header">
@@ -564,6 +688,6 @@
 <div class="toast-container" id="toast-container"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>
