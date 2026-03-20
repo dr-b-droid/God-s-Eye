@@ -1,8 +1,14 @@
 [
   {
-    "camId": "CAM-04",
-    "label": "TEL",
-    "source": "http://10.231.81.128:8080/video",
+    "camId": "CAM-02",
+    "label": "tel",
+    "source": "http://10.94.10.53:8080/video",
     "sourceType": "url"
+  },
+  {
+    "camId": "CAM-03",
+    "label": "CAM-03",
+    "source": 0,
+    "sourceType": "index"
   }
 ]

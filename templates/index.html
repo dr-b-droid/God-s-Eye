@@ -3,156 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GOD'S EYE — Système de Vidéosurveillance</title>
+    <title>GOD'S EYE — Système de Vidéosurveillance Multi-Menaces</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-    <div class="bg-scanlines"></div>
-    <div class="bg-vignette"></div>
+<div class="bg-scanlines"></div>
+<div class="bg-vignette"></div>
 
-    <!--  BANNIERE D'ALERTE   -->
-    <div class="violence-banner" id="violence-banner">
-        <div class="violence-banner-inner">
-            <div class="violence-banner-icon">
-                <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M12 2L2 21h20L12 2z" stroke="currentColor" stroke-width="2"
-                          stroke-linejoin="round" fill="rgba(255,0,0,0.15)"/>
-                    <path d="M12 9v5M12 17h.01" stroke="currentColor" stroke-width="2"
-                          stroke-linecap="round"/>
+<!-- ═══════════════════════════════════════════
+     BANNIÈRE D'ALERTE DYNAMIQUE (1 à la fois)
+     ═══════════════════════════════════════════ -->
+<div class="threat-banner" id="threat-banner">
+    <div class="threat-banner-inner" id="threat-banner-inner">
+        <div class="threat-banner-icon" id="threat-banner-icon">
+            <!-- icône injectée dynamiquement -->
+        </div>
+        <div class="threat-banner-content">
+            <div class="threat-banner-title" id="threat-banner-title">MENACE DÉTECTÉE</div>
+            <div class="threat-banner-info">
+                Caméra&nbsp;<strong id="threat-banner-cam">—</strong>
+                &nbsp;·&nbsp;<span id="threat-banner-time">—</span>
+                &nbsp;·&nbsp;<span id="threat-banner-dets">—</span>
+            </div>
+        </div>
+        <button class="threat-banner-close" id="threat-banner-close" title="Fermer">✕</button>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HEADER
+     ═══════════════════════════════════════════ -->
+<header class="header" id="main-header">
+    <div class="header-inner">
+        <div class="logo">
+            <div class="logo-mark">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="16" cy="16" r="6"  stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="16" cy="16" r="2"  fill="currentColor"/>
+                    <line x1="16" y1="2"  x2="16" y2="8"  stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="16" y1="24" x2="16" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="2"  y1="16" x2="8"  y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="24" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
             </div>
-            <div class="violence-banner-content">
-                <div class="violence-banner-title">VIOLENCE DETECTEE</div>
-                <div class="violence-banner-info">
-                    Caméra&nbsp;<strong id="violence-banner-cam">—</strong>
-                    &nbsp;·&nbsp;<span id="violence-banner-time">—</span>
-                    &nbsp;·&nbsp;<span id="violence-banner-dets">—</span>
-                </div>
+            <div class="logo-text">
+                <span class="logo-primary">GOD'S EYE</span>
+                <span class="logo-sub">MULTI-THREAT SURVEILLANCE</span>
             </div>
-            <button class="violence-banner-close" id="violence-banner-close" title="Fermer">✕</button>
+        </div>
+
+        <!-- Indicateurs de menaces actives dans le header -->
+        <div class="header-threat-indicators" id="header-threats">
+            <div class="threat-indicator" id="indicator-violence" data-type="violence">
+                <svg viewBox="0 0 14 14" fill="none">
+                    <path d="M7 1L1 13h12L7 1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                    <path d="M7 5.5v3M7 10h.01" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <span>Violence</span>
+                <span class="indicator-count" id="count-violence">0</span>
+            </div>
+            <div class="threat-indicator threat-indicator-fire" id="indicator-fire" data-type="fire">
+                <svg viewBox="0 0 14 14" fill="none">
+                    <path d="M7 1C7 1 9 4 9 6.5C9 8.5 7 10 7 10C7 10 5 8.5 5 6.5C5 4 7 1 7 1Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                    <path d="M7 13C9.2 13 11 11.2 11 9C11 7.5 10 6 9 5.5C9 7 8 8 7 8C6 8 5 7 5 5.5C4 6 3 7.5 3 9C3 11.2 4.8 13 7 13Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                </svg>
+                <span>Incendie</span>
+                <span class="indicator-count" id="count-fire">0</span>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <button class="nav-link active" data-tab="surveillance">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="none">
+                    <rect x="2"  y="2"  width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="11" y="2"  width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="2"  y="11" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="11" y="11" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                Surveillance
+            </button>
+            <button class="nav-link" data-tab="stats">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="none">
+                    <path d="M3 14v3M7 10v7M11 12v5M15 6v11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Analytiques
+                <span class="threat-nav-badge" id="threats-nav-badge" style="display:none">0</span>
+            </button>
+            <button class="nav-link" data-tab="config">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Configuration
+            </button>
+        </nav>
+
+        <div class="header-status">
+            <div class="sys-clock" id="sys-clock">--:--:--</div>
+            <div class="sys-badge" id="sys-status-badge">
+                <span class="sys-dot"></span>
+                <span id="sys-status-text">STANDBY</span>
+            </div>
         </div>
     </div>
+</header>
 
-    <!-- HEADER -->
-    <header class="header" id="main-header">
-        <div class="header-inner">
-            <div class="logo">
-                <div class="logo-mark">
-                    <svg viewBox="0 0 32 32" fill="none">
-                        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
-                        <circle cx="16" cy="16" r="6"  stroke="currentColor" stroke-width="1.5"/>
-                        <circle cx="16" cy="16" r="2"  fill="currentColor"/>
-                        <line x1="16" y1="2"  x2="16" y2="8"  stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                        <line x1="16" y1="24" x2="16" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                        <line x1="2"  y1="16" x2="8"  y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                        <line x1="24" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+<!-- ═══════════════════════════════════════════
+     MAIN
+     ═══════════════════════════════════════════ -->
+<main class="main">
+
+    <!-- ── TAB SURVEILLANCE ── -->
+    <div class="tab-content active" id="tab-surveillance">
+        <div class="cam-toolbar" id="cam-toolbar">
+            <div class="cam-toolbar-left">
+                <span class="cam-count-label">
+                    <svg viewBox="0 0 16 16" fill="none">
+                        <rect x="1" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="12.5" cy="5" r="1" fill="currentColor"/>
                     </svg>
-                </div>
-                <div class="logo-text">
-                    <span class="logo-primary">GOD'S EYE</span>
-                    <span class="logo-sub">MULTI-CAMERA SURVEILLANCE vx.x</span>
+                    <span id="cam-count">0</span>&nbsp;CAMÉRA(S) ACTIVE(S)
+                </span>
+                <div class="layout-switcher">
+                    <button class="layout-btn active" data-layout="1" title="1 caméra">
+                        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+                    </button>
+                    <button class="layout-btn" data-layout="2h" title="2 côte à côte">
+                        <svg viewBox="0 0 16 16" fill="none">
+                            <rect x="1" y="2" width="6" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="9" y="2" width="6" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </button>
+                    <button class="layout-btn" data-layout="2v" title="2 empilées">
+                        <svg viewBox="0 0 16 16" fill="none">
+                            <rect x="2" y="1" width="12" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="2" y="9" width="12" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </button>
+                    <button class="layout-btn" data-layout="4" title="4 caméras 2×2">
+                        <svg viewBox="0 0 16 16" fill="none">
+                            <rect x="1" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="9" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="1" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="9" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </button>
+                    <button class="layout-btn" data-layout="6" title="6 caméras 3×2">
+                        <svg viewBox="0 0 16 16" fill="none">
+                            <rect x="1"  y="1" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
+                            <rect x="6"  y="1" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
+                            <rect x="11" y="1" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
+                            <rect x="1"  y="9" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
+                            <rect x="6"  y="9" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
+                            <rect x="11" y="9" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
-            <nav class="nav">
-                <button class="nav-link active" data-tab="surveillance">
-                    <svg class="nav-icon" viewBox="0 0 20 20" fill="none">
-                        <rect x="2"  y="2"  width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                        <rect x="11" y="2"  width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                        <rect x="2"  y="11" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                        <rect x="11" y="11" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <div class="cam-toolbar-right">
+                <button class="btn btn-ghost" id="btn-grid-fs">
+                    <svg viewBox="0 0 16 16" fill="none">
+                        <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                    Surveillance
+                    Plein écran
                 </button>
-                <button class="nav-link" data-tab="stats">
-                    <svg class="nav-icon" viewBox="0 0 20 20" fill="none">
-                        <path d="M3 14v3M7 10v7M11 12v5M15 6v11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <button class="btn btn-ghost" id="btn-stop-all" disabled>
+                    <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg>
+                    Tout Arrêter
+                </button>
+                <button class="btn btn-primary" id="btn-add-camera">
+                    <svg viewBox="0 0 16 16" fill="none">
+                        <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
-                    Analytiques
-                    <span class="violence-nav-badge" id="violence-nav-badge" style="display:none"></span>
+                    Ajouter une Caméra
                 </button>
-                <button class="nav-link" data-tab="config">
-                    <svg class="nav-icon" viewBox="0 0 20 20" fill="none">
-                        <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
-                        <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    </svg>
-                    Configuration
-                </button>
-            </nav>
-            <div class="header-status">
-                <div class="sys-clock" id="sys-clock">--:--:--</div>
-                <div class="sys-badge" id="sys-status-badge">
-                    <span class="sys-dot"></span>
-                    <span id="sys-status-text">STANDBY</span>
-                </div>
             </div>
         </div>
-    </header>
-
-    <main class="main">
-
-        <!-- TAB SURVEILLANCE -->
-        <div class="tab-content active" id="tab-surveillance">
-
-            <!-- Toolbar -->
-            <div class="cam-toolbar" id="cam-toolbar">
-                <div class="cam-toolbar-left">
-                    <span class="cam-count-label">
-                        <svg viewBox="0 0 16 16" fill="none">
-                            <rect x="1" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-                            <circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/>
-                            <circle cx="12.5" cy="5" r="1" fill="currentColor"/>
-                        </svg>
-                        <span id="cam-count">0</span>&nbsp;CAMERA(S) ACTIVE(S)
-                    </span>
-                    <div class="layout-switcher">
-                        <button class="layout-btn active" data-layout="1" title="1 caméra">
-                            <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
-                        </button>
-                        <button class="layout-btn" data-layout="2h" title="2 côte à côte">
-                            <svg viewBox="0 0 16 16" fill="none">
-                                <rect x="1" y="2" width="6" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                                <rect x="9" y="2" width="6" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                            </svg>
-                        </button>
-                        <button class="layout-btn" data-layout="2v" title="2 empilées">
-                            <svg viewBox="0 0 16 16" fill="none">
-                                <rect x="2" y="1" width="12" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                                <rect x="2" y="9" width="12" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                            </svg>
-                        </button>
-                        <button class="layout-btn" data-layout="4" title="4 caméras 2×2">
-                            <svg viewBox="0 0 16 16" fill="none">
-                                <rect x="1" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                                <rect x="9" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                                <rect x="1" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                                <rect x="9" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                            </svg>
-                        </button>
-                        <button class="layout-btn" data-layout="6" title="6 caméras 3×2">
-                            <svg viewBox="0 0 16 16" fill="none">
-                                <rect x="1"  y="1" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
-                                <rect x="6"  y="1" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
-                                <rect x="11" y="1" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
-                                <rect x="1"  y="9" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
-                                <rect x="6"  y="9" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
-                                <rect x="11" y="9" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-                <div class="cam-toolbar-right">
-                    <button class="btn btn-ghost" id="btn-grid-fs">
-                        <svg viewBox="0 0 16 16" fill="none">
-                            <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        Plein écran
-                    </button>
-                    <button class="btn btn-ghost" id="btn-stop-all" disabled>
-                        <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg>
-                        Tout Arrêter
-                    </button>
-                    <button class="btn btn-primary" id="btn-add-camera">
+        <div class="cam-grid layout-1" id="cam-grid">
+            <div class="cam-placeholder" id="cam-placeholder">
+                <div class="placeholder-inner">
+                    <svg viewBox="0 0 64 64" fill="none">
+                        <rect x="4" y="12" width="56" height="40" rx="4" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="32" cy="32" r="10" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="32" cy="32" r="3" fill="currentColor"/>
+                        <circle cx="50" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <p class="placeholder-title">Aucune caméra configurée</p>
+                    <p class="placeholder-hint">Cliquez sur <strong>Ajouter une Caméra</strong> pour commencer</p>
+                    <button class="btn btn-primary" id="btn-add-ph">
                         <svg viewBox="0 0 16 16" fill="none">
                             <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                         </svg>
@@ -160,37 +201,23 @@
                     </button>
                 </div>
             </div>
-
-            <!-- Grille -->
-            <div class="cam-grid layout-1" id="cam-grid">
-                <div class="cam-placeholder" id="cam-placeholder">
-                    <div class="placeholder-inner">
-                        <svg viewBox="0 0 64 64" fill="none">
-                            <rect x="4" y="12" width="56" height="40" rx="4" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="32" cy="32" r="10" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="32" cy="32" r="3"  fill="currentColor"/>
-                            <circle cx="50" cy="18" r="3"  stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                        <p class="placeholder-title">Aucune caméra configurée</p>
-                        <p class="placeholder-hint">Cliquez sur <strong>Ajouter une Caméra</strong> pour commencer</p>
-                        <button class="btn btn-primary" id="btn-add-ph">
-                            <svg viewBox="0 0 16 16" fill="none">
-                                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                            Ajouter une Caméra
-                        </button>
-                    </div>
-                </div>
-            </div>
         </div>
+    </div>
 
-        <!-- TAB ANALYTIQUES -->
-        <div class="tab-content" id="tab-stats">
-            <div class="section-header">
-                <div>
-                    <h2 class="section-title">Analytiques &amp; Statistiques</h2>
-                    <p class="section-desc">Données agrégées de toutes les caméras actives</p>
-                </div>
+    <!-- ── TAB ANALYTIQUES ── -->
+    <div class="tab-content" id="tab-stats">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Analytiques &amp; Détection des Menaces</h2>
+                <p class="section-desc">Surveillance simultanée : Violence · Incendie · Fumée</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+                <button class="btn btn-ghost btn-sm" id="btn-clear-all-threats">
+                    <svg viewBox="0 0 14 14" fill="none">
+                        <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                    Tout effacer
+                </button>
                 <button class="btn btn-ghost" id="btn-refresh-stats">
                     <svg viewBox="0 0 16 16" fill="none">
                         <path d="M14 8A6 6 0 1 1 8 2M14 2v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -198,267 +225,345 @@
                     Actualiser
                 </button>
             </div>
-            <div class="analytics-grid">
+        </div>
+        <div class="analytics-grid">
 
-                <!-- KPIs -->
-                <div class="kpi-row">
-                    <div class="kpi-card"><div class="kpi-label">FPS MOYEN</div><div class="kpi-value" id="kpi-fps">0.0</div><div class="kpi-unit">frames / sec</div></div>
-                    <div class="kpi-card"><div class="kpi-label">OBJETS DETECTES</div><div class="kpi-value" id="kpi-objects">0</div><div class="kpi-unit">toutes caméras</div></div>
-                    <div class="kpi-card"><div class="kpi-label">FRAMES TRAITEES</div><div class="kpi-value" id="kpi-frames">0</div><div class="kpi-unit">total cumulé</div></div>
-                    <div class="kpi-card"><div class="kpi-label">CAMERAS ACTIVES</div><div class="kpi-value" id="kpi-cams">0</div><div class="kpi-unit">flux en cours</div></div>
+            <!-- KPIs globaux -->
+            <div class="kpi-row kpi-row-3">
+                <div class="kpi-card">
+                    <div class="kpi-label">FPS MOYEN</div>
+                    <div class="kpi-value" id="kpi-fps">0.0</div>
+                    <div class="kpi-unit">frames / sec</div>
                 </div>
-
-                <!-- Charts -->
-                <div class="charts-row">
-                    <div class="chart-panel">
-                        <div class="chart-header"><span class="chart-title">Détections par Classe</span><span class="chart-tag">TEMPS REEL</span></div>
-                        <div class="chart-wrap"><canvas id="detections-chart"></canvas></div>
-                    </div>
-                    <div class="chart-panel">
-                        <div class="chart-header"><span class="chart-title">Activité — Historique</span><span class="chart-tag">DERNIERES ENTREES</span></div>
-                        <div class="chart-wrap"><canvas id="history-chart"></canvas></div>
-                    </div>
+                <div class="kpi-card kpi-card-violence">
+                    <div class="kpi-label">ALERTES VIOLENCE</div>
+                    <div class="kpi-value kpi-violence" id="kpi-violence">0</div>
+                    <div class="kpi-unit">incidents détectés</div>
                 </div>
-
-                <!-- Journal des détections -->
-                <div class="detection-log-panel">
-                    <div class="chart-header">
-                        <span class="chart-title">Journal des Détections</span>
-                        <span class="chart-tag" id="log-count">0 EVENEMENTS</span>
-                    </div>
-                    <div class="detection-log" id="detection-log">
-                        <div class="log-empty">Aucun événement enregistré.</div>
-                    </div>
+                <div class="kpi-card kpi-card-fire">
+                    <div class="kpi-label">ALERTES INCENDIE</div>
+                    <div class="kpi-value kpi-fire" id="kpi-fire">0</div>
+                    <div class="kpi-unit">incidents détectés</div>
                 </div>
+            </div>
 
-                <!-- == PANNEAU ALERTES VIOLENCE == -->
-                <div class="violence-panel">
-                    <div class="chart-header violence-panel-header">
-                        <div class="violence-panel-title-group">
-                            <svg viewBox="0 0 20 20" fill="none" class="violence-panel-icon">
-                                <path d="M10 2L2 18h16L10 2z" stroke="currentColor" stroke-width="1.5"
-                                      stroke-linejoin="round" fill="rgba(239,68,68,0.15)"/>
+            <!-- Charts -->
+            <div class="charts-row">
+                <div class="chart-panel">
+                    <div class="chart-header"><span class="chart-title">Détections par Classe</span><span class="chart-tag">TEMPS RÉEL</span></div>
+                    <div class="chart-wrap"><canvas id="detections-chart"></canvas></div>
+                </div>
+                <div class="chart-panel">
+                    <div class="chart-header"><span class="chart-title">Activité — Historique</span><span class="chart-tag">DERNIÈRES ENTRÉES</span></div>
+                    <div class="chart-wrap"><canvas id="history-chart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Panneau alertes menaces -->
+
+            <div class="threats-panel">
+                <div class="threats-panel-header">
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <div class="threats-panel-title-group">
+                            <svg viewBox="0 0 20 20" fill="none" class="threats-panel-icon">
+                                <path d="M10 2L2 18h16L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="rgba(239,68,68,0.1)"/>
                                 <path d="M10 8v4M10 14h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                             </svg>
-                            <span class="chart-title">Alertes Violence</span>
+                            <span class="chart-title">Historique des Menaces</span>
                         </div>
-                        <div style="display:flex;align-items:center;gap:10px;">
-                            <span class="chart-tag violence-tag" id="violence-count-badge">0 ALERTE(S)</span>
-                            <button class="btn btn-ghost btn-sm" id="btn-clear-violence">
-                                <svg viewBox="0 0 14 14" fill="none">
-                                    <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                        <!-- Filtres par type -->
+                        <div class="threat-filter-tabs" id="threat-filter-tabs">
+                            <button class="threat-filter-btn active" data-filter="all">
+                                Toutes
+                                <span class="threat-filter-count" id="filter-count-all">0</span>
+                            </button>
+                            <button class="threat-filter-btn threat-filter-violence" data-filter="violence">
+                                <svg viewBox="0 0 12 12" fill="none">
+                                    <path d="M6 1L1 11h10L6 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
                                 </svg>
-                                Effacer
+                                Violence
+                                <span class="threat-filter-count" id="filter-count-violence">0</span>
+                            </button>
+                            <button class="threat-filter-btn threat-filter-fire" data-filter="fire">
+                                <svg viewBox="0 0 12 12" fill="none">
+                                    <path d="M6 1C6 1 8 3.5 8 5.5C8 7.2 6 8.5 6 8.5C6 8.5 4 7.2 4 5.5C4 3.5 6 1 6 1Z" stroke="currentColor" stroke-width="1.1"/>
+                                </svg>
+                                Incendie / Fumée
+                                <span class="threat-filter-count" id="filter-count-fire">0</span>
                             </button>
                         </div>
                     </div>
-                    <div class="violence-alerts-list" id="violence-alerts-list">
-                        <div class="log-empty">Aucune alerte de violence détectée.</div>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <span class="chart-tag threats-total-tag" id="threats-total-badge">0 ALERTE(S)</span>
+                        <button class="btn btn-ghost btn-sm" id="btn-clear-threats">
+                            <svg viewBox="0 0 14 14" fill="none">
+                                <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                            </svg>
+                            Effacer
+                        </button>
                     </div>
                 </div>
 
+                <div class="threats-alerts-list" id="threats-alerts-list">
+                    <div class="log-empty">Aucune alerte détectée.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── TAB CONFIGURATION ── -->
+    <div class="tab-content" id="tab-config">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Configuration Système</h2>
+                <p class="section-desc">Paramètres globaux appliqués à toutes les caméras actives</p>
             </div>
         </div>
+        <div class="config-layout">
 
-        <!-- TAB CONFIGURATION -->
-        <div class="tab-content" id="tab-config">
-            <div class="section-header">
-                <div>
-                    <h2 class="section-title">Configuration Système</h2>
-                    <p class="section-desc">Paramètres globaux appliqués à toutes les caméras actives</p>
+            <!-- Modèles de menace actifs -->
+            <div class="config-group">
+                <div class="config-group-label">MODÈLES DE DÉTECTION ACTIFS</div>
+                <div class="config-panel threat-models-info">
+                    <div class="threat-model-row">
+                        <div class="threat-model-icon threat-model-icon-violence">
+                            <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M8 2L2 14h12L8 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                <path d="M8 6v4M8 11.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="threat-model-info">
+                            <div class="threat-model-name">Violence / Comportements Dangereux</div>
+                            <div class="threat-model-file">Yolo_nano_weights.pt — Actif en permanence</div>
+                        </div>
+                        <div class="threat-model-status active">ACTIF</div>
+                    </div>
+                    <div class="threat-model-row">
+                        <div class="threat-model-icon threat-model-icon-fire">
+                            <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M8 1C8 1 11 5 11 8C11 10.2 9 12 8 12C7 12 5 10.2 5 8C5 5 8 1 8 1Z" stroke="currentColor" stroke-width="1.3"/>
+                                <path d="M8 15C10.8 15 13 12.8 13 10C13 8 12 6.5 11 5.5C10.5 7.5 9 9 8 9C7 9 5.5 7.5 5 5.5C4 6.5 3 8 3 10C3 12.8 5.2 15 8 15Z" stroke="currentColor" stroke-width="1.3"/>
+                            </svg>
+                        </div>
+                        <div class="threat-model-info">
+                            <div class="threat-model-name">Incendie / Fumée</div>
+                            <div class="threat-model-file">fire_best.pt — Actif en permanence</div>
+                        </div>
+                        <div class="threat-model-status active">ACTIF</div>
+                    </div>
                 </div>
             </div>
-            <div class="config-layout">
-                <div class="config-group">
-                    <div class="config-group-label">MODELE DE DETECTION YOLO</div>
-                    <div class="config-panel">
-                        <div class="form-row">
-                            <label class="form-label" for="model-select">Modèle
-                                <span class="form-hint-inline">(chargés depuis <code>yolomodels/</code>)</span>
-                            </label>
-                            <!-- Peuplé dynamiquement par app.js via /api/models -->
-                            <select id="model-select" class="form-control">
-                                <option value="yolov8n.pt">YOLOv8 Nano — Ultra rapide</option>
-                            </select>
-                        </div>
-                        <div class="form-row">
-                            <label class="form-label" for="conf-threshold">Seuil de Confiance <span class="form-value" id="conf-value">0.30</span></label>
-                            <input type="range" id="conf-threshold" class="form-range" min="0.1" max="0.9" step="0.05" value="0.3">
-                            <div class="range-labels"><span>0.10</span><span>0.90</span></div>
-                        </div>
-                        <div class="form-row">
-                            <label class="form-label toggle-label">
-                                <span>Suivi d'objets (Tracking)</span>
-                                <div class="toggle-wrap">
-                                    <input type="checkbox" id="enable-tracking" checked>
-                                    <span class="toggle-slider"></span>
-                                </div>
-                            </label>
-                        </div>
+
+            <!-- Paramètres d'inférence -->
+            <div class="config-group">
+                <div class="config-group-label">PARAMÈTRES D'INFÉRENCE</div>
+                <div class="config-panel">
+                    <div class="form-row">
+                        <label class="form-label" for="conf-threshold">
+                            Seuil de Confiance
+                            <span class="form-value" id="conf-value">0.35</span>
+                        </label>
+                        <input type="range" id="conf-threshold" class="form-range" min="0.1" max="0.9" step="0.05" value="0.35">
+                        <div class="range-labels"><span>0.10 — sensible</span><span>0.90 — strict</span></div>
+                        <p class="form-hint">Plus élevé = moins de faux positifs, mais risque de manquer des menaces réelles.</p>
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label" for="infer-size">
+                            Taille d'entrée YOLO
+                            <span class="form-value" id="infer-size-value">320 px</span>
+                        </label>
+                        <select id="infer-size" class="form-control">
+                            <option value="192">192 px — Ultra rapide (GPU faible)</option>
+                            <option value="256">256 px — Très rapide</option>
+                            <option value="320" selected>320 px — Rapide ✦ Recommandé</option>
+                            <option value="416">416 px — Équilibré</option>
+                            <option value="640">640 px — Précis (GPU puissant)</option>
+                        </select>
+                        <p class="form-hint">Résolution d'entrée du réseau de neurones. 320 px est ×2 plus rapide que 640 px.</p>
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label" for="infer-every">
+                            Inférence toutes les N frames
+                            <span class="form-value" id="infer-every-value">2</span>
+                        </label>
+                        <input type="range" id="infer-every" class="form-range" min="1" max="6" step="1" value="2">
+                        <div class="range-labels"><span>1 — max précision</span><span>6 — max fluidité</span></div>
+                        <p class="form-hint">Le stream reste fluide entre chaque inférence. Augmentez si le CPU est saturé.</p>
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label toggle-label">
+                            <span>Suivi d'objets (Tracking)</span>
+                            <div class="toggle-wrap">
+                                <input type="checkbox" id="enable-tracking">
+                                <span class="toggle-slider"></span>
+                            </div>
+                        </label>
+                        <p class="form-hint">Désactivé par défaut — ajoute ~40 ms/frame. Activez uniquement si vous avez besoin d'IDs persistants.</p>
                     </div>
                 </div>
-                <div class="config-group">
-                    <div class="config-group-label">PARAMETRES CAMERA PAR DEFAUT</div>
-                    <div class="config-panel">
-                        <div class="form-row">
-                            <label class="form-label" for="resolution">Résolution</label>
-                            <select id="resolution" class="form-control">
-                                <option value="320,240">320 × 240 — Très rapide</option>
-                                <option value="640,480" selected>640 × 480 — Standard</option>
-                                <option value="1280,720">1280 × 720 — HD</option>
-                                <option value="1920,1080">1920 × 1080 — Full HD</option>
-                            </select>
-                        </div>
-                        <div class="form-row">
-                            <label class="form-label" for="fps-limit">Limite FPS</label>
-                            <select id="fps-limit" class="form-control">
-                                <option value="15">15 FPS — Economique</option>
-                                <option value="30" selected>30 FPS — Standard</option>
-                                <option value="60">60 FPS — Fluide</option>
-                            </select>
-                        </div>
+            </div>
+
+            <!-- Paramètres caméra -->
+            <div class="config-group">
+                <div class="config-group-label">PARAMÈTRES CAMÉRA</div>
+                <div class="config-panel">
+                    <div class="form-row">
+                        <label class="form-label" for="resolution">Résolution</label>
+                        <select id="resolution" class="form-control">
+                            <option value="320,240">320 × 240 — Très rapide</option>
+                            <option value="640,480" selected>640 × 480 — Standard</option>
+                            <option value="1280,720">1280 × 720 — HD</option>
+                            <option value="1920,1080">1920 × 1080 — Full HD</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label" for="fps-limit">Limite FPS</label>
+                        <select id="fps-limit" class="form-control">
+                            <option value="15">15 FPS — Économique</option>
+                            <option value="30" selected>30 FPS — Standard</option>
+                            <option value="60">60 FPS — Fluide</option>
+                        </select>
                     </div>
                 </div>
-                <div class="config-actions">
-                    <button class="btn btn-secondary" id="btn-reset-config">Réinitialiser</button>
-                    <button class="btn btn-primary" id="btn-save-config">
-                        <svg viewBox="0 0 16 16" fill="none">
-                            <path d="M13 11v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </div>
+
+            <div class="config-actions">
+                <button class="btn btn-secondary" id="btn-reset-config">Réinitialiser</button>
+                <button class="btn btn-primary" id="btn-save-config">
+                    <svg viewBox="0 0 16 16" fill="none">
+                        <path d="M13 11v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- Bouton sortie plein écran -->
+<button class="exit-fs-btn" id="btn-exit-fs">
+    <svg viewBox="0 0 16 16" fill="none">
+        <path d="M6 2H2v4M10 2h4v4M14 10v4h-4M6 14H2v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Quitter le plein écran
+</button>
+
+<!-- ── VISIONNEUSE PLEIN ECRAN ── -->
+<div class="cam-viewer-overlay" id="cam-viewer-overlay">
+    <div class="cam-viewer-topbar">
+        <div class="cam-viewer-left">
+            <div class="cam-viewer-dot"></div>
+            <div>
+                <div class="cam-viewer-name"   id="cam-viewer-name">—</div>
+                <div class="cam-viewer-source" id="cam-viewer-source">—</div>
+            </div>
+            <div class="cam-viewer-badges">
+                <span class="badge badge-fps" id="cam-viewer-fps">-- FPS</span>
+                <span class="badge badge-obj" id="cam-viewer-obj">0 obj.</span>
+                <span class="cam-viewer-uptime" id="cam-viewer-uptime">00:00:00</span>
+            </div>
+        </div>
+        <div class="cam-viewer-right">
+            <button class="cam-viewer-btn" id="cam-viewer-snap" title="Capture (S)">
+                <svg viewBox="0 0 16 16" fill="none">
+                    <rect x="2" y="4" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="8" cy="8.5" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M5 4V3h6v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Capture
+            </button>
+            <button class="cam-viewer-btn cam-viewer-close" id="cam-viewer-close" title="Fermer (Échap)">
+                <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Fermer
+            </button>
+        </div>
+    </div>
+    <div class="cam-viewer-video" id="cam-viewer-video">
+        <img id="cam-viewer-img" src="" alt="Flux caméra">
+        <div class="cam-viewer-corner cam-viewer-corner-tl"></div>
+        <div class="cam-viewer-corner cam-viewer-corner-tr"></div>
+        <div class="cam-viewer-corner cam-viewer-corner-bl"></div>
+        <div class="cam-viewer-corner cam-viewer-corner-br"></div>
+    </div>
+    <div class="cam-viewer-footer">
+        <div class="cam-viewer-footer-inner">
+            <span class="cam-viewer-footer-label">
+                <svg viewBox="0 0 12 12" fill="none">
+                    <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.3"/>
+                    <circle cx="6" cy="6" r="2" fill="currentColor"/>
+                </svg>
+                DÉTECTIONS EN TEMPS RÉEL
+            </span>
+            <span class="cam-viewer-footer-dets" id="cam-viewer-dets">—</span>
+        </div>
+    </div>
+</div>
+
+<!-- ── MODAL AJOUT CAMÉRA ── -->
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title">Ajouter une Caméra</h3>
+            <button class="modal-close" id="modal-close">
+                <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-row">
+                <label class="form-label" for="cam-label">Nom / Identifiant</label>
+                <input type="text" id="cam-label" class="form-control" placeholder="Ex : Entrée Principale, CAM-01…">
+            </div>
+            <div class="form-row">
+                <label class="form-label">Type de source</label>
+                <div class="source-tabs">
+                    <button class="source-tab active" data-source="index">
+                        <svg viewBox="0 0 14 14" fill="none">
+                            <rect x="1" y="2" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+                            <circle cx="7" cy="7" r="2" stroke="currentColor" stroke-width="1.3"/>
                         </svg>
-                        Enregistrer
+                        Caméra Locale (Indice)
+                    </button>
+                    <button class="source-tab" data-source="url">
+                        <svg viewBox="0 0 14 14" fill="none">
+                            <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/>
+                            <path d="M1 7h12M7 1c-2 2-2 8 0 12M7 1c2 2 2 8 0 12" stroke="currentColor" stroke-width="1.3"/>
+                        </svg>
+                        Flux Réseau (RTSP / URL)
                     </button>
                 </div>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Bouton sortie plein écran -->
-    <button class="exit-fs-btn" id="btn-exit-fs">
-        <svg viewBox="0 0 16 16" fill="none">
-            <path d="M6 2H2v4M10 2h4v4M14 10v4h-4M6 14H2v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Quitter le plein écran
-    </button>
-
-    <!-- VISIONNEUSE PLEIN ECRAN PAR CAMERA -->
-    <div class="cam-viewer-overlay" id="cam-viewer-overlay">
-
-        <div class="cam-viewer-topbar">
-            <div class="cam-viewer-left">
-                <div class="cam-viewer-dot"></div>
-                <div>
-                    <div class="cam-viewer-name" id="cam-viewer-name">—</div>
-                    <div class="cam-viewer-source" id="cam-viewer-source">—</div>
+                <div class="source-panel active" id="source-index-panel">
+                    <input type="number" id="cam-index" class="form-control"
+                           placeholder="Indice de la caméra (0, 1, 2…)" value="0" min="0" max="20">
+                    <p class="form-hint">0 = caméra intégrée. Incrémentez pour les caméras USB supplémentaires.</p>
                 </div>
-                <div class="cam-viewer-badges">
-                    <span class="badge badge-fps" id="cam-viewer-fps">-- FPS</span>
-                    <span class="badge badge-obj" id="cam-viewer-obj">0 obj.</span>
-                    <span class="cam-viewer-uptime" id="cam-viewer-uptime">00:00:00</span>
+                <div class="source-panel" id="source-url-panel">
+                    <input type="text" id="cam-url" class="form-control"
+                           placeholder="rtsp://192.168.1.x:554/stream  ou  http://…/mjpeg">
+                    <p class="form-hint">Protocoles supportés : RTSP, HTTP, MJPEG, HLS.</p>
                 </div>
             </div>
-            <div class="cam-viewer-right">
-                <button class="cam-viewer-btn" id="cam-viewer-snap" title="Capture (S)">
-                    <svg viewBox="0 0 16 16" fill="none">
-                        <rect x="2" y="4" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-                        <circle cx="8" cy="8.5" r="2.5" stroke="currentColor" stroke-width="1.5"/>
-                        <path d="M5 4V3h6v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    </svg>
-                    Capture
-                </button>
-                <button class="cam-viewer-btn cam-viewer-close" id="cam-viewer-close" title="Fermer (Echap)">
-                    <svg viewBox="0 0 16 16" fill="none">
-                        <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                    Fermer
-                </button>
-            </div>
         </div>
-
-        <div class="cam-viewer-video" id="cam-viewer-video">
-            <img id="cam-viewer-img" src="" alt="Flux caméra">
-            <div class="cam-viewer-corner cam-viewer-corner-tl"></div>
-            <div class="cam-viewer-corner cam-viewer-corner-tr"></div>
-            <div class="cam-viewer-corner cam-viewer-corner-bl"></div>
-            <div class="cam-viewer-corner cam-viewer-corner-br"></div>
-        </div>
-
-        <div class="cam-viewer-footer">
-            <div class="cam-viewer-footer-inner">
-                <span class="cam-viewer-footer-label">
-                    <svg viewBox="0 0 12 12" fill="none">
-                        <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.3"/>
-                        <circle cx="6" cy="6" r="2" fill="currentColor"/>
-                    </svg>
-                    DETECTIONS EN TEMPS REEL
-                </span>
-                <span class="cam-viewer-footer-dets" id="cam-viewer-dets">—</span>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- MODAL AJOUT CAMERA -->
-    <div class="modal-overlay" id="modal-overlay">
-        <div class="modal">
-            <div class="modal-header">
-                <h3 class="modal-title">Ajouter une Caméra</h3>
-                <button class="modal-close" id="modal-close">
-                    <svg viewBox="0 0 16 16" fill="none">
-                        <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="form-row">
-                    <label class="form-label" for="cam-label">Nom / Identifiant</label>
-                    <input type="text" id="cam-label" class="form-control" placeholder="Ex : Entrée Principale, CAM-01…">
-                </div>
-                <div class="form-row">
-                    <label class="form-label">Type de source</label>
-                    <div class="source-tabs">
-                        <button class="source-tab active" data-source="index">
-                            <svg viewBox="0 0 14 14" fill="none">
-                                <rect x="1" y="2" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
-                                <circle cx="7" cy="7" r="2" stroke="currentColor" stroke-width="1.3"/>
-                            </svg>
-                            Caméra Locale (Indice)
-                        </button>
-                        <button class="source-tab" data-source="url">
-                            <svg viewBox="0 0 14 14" fill="none">
-                                <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/>
-                                <path d="M1 7h12M7 1c-2 2-2 8 0 12M7 1c2 2 2 8 0 12" stroke="currentColor" stroke-width="1.3"/>
-                            </svg>
-                            Flux Réseau (RTSP / URL)
-                        </button>
-                    </div>
-                    <div class="source-panel active" id="source-index-panel">
-                        <input type="number" id="cam-index" class="form-control"
-                               placeholder="Indice de la caméra (0, 1, 2…)" value="0" min="0" max="20">
-                        <p class="form-hint">0 = caméra intégrée. Incrémentez pour les caméras USB supplémentaires.</p>
-                    </div>
-                    <div class="source-panel" id="source-url-panel">
-                        <input type="text" id="cam-url" class="form-control"
-                               placeholder="rtsp://192.168.1.x:554/stream  ou  http://…/mjpeg">
-                        <p class="form-hint">Protocoles supportés : RTSP, HTTP, MJPEG, HLS.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" id="btn-modal-cancel">Annuler</button>
-                <button class="btn btn-primary"   id="btn-modal-confirm">
-                    <svg viewBox="0 0 16 16" fill="none">
-                        <path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    Ajouter
-                </button>
-            </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="btn-modal-cancel">Annuler</button>
+            <button class="btn btn-primary"   id="btn-modal-confirm">
+                <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Ajouter
+            </button>
         </div>
     </div>
+</div>
 
-    <div class="toast-container" id="toast-container"></div>
+<div class="toast-container" id="toast-container"></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>
