@@ -1,0 +1,8 @@
+[
+  {
+    "camId": "CAM-04",
+    "label": "TEL",
+    "source": "http://10.231.81.128:8080/video",
+    "sourceType": "url"
+  }
+]
