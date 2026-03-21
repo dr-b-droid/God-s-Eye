@@ -1,9 +1,8 @@
 /**
- * core/utils.js
  * Petits utilitaires partagés par tous les modules.
  */
 
-/** Echappe les caractères HTML dangereux pour les injections de chaînes. */
+/** Echappe les caractEres HTML dangereux pour les injections de chaines. */
 export const esc = (str) =>
     String(str)
         .replace(/&/g, '&amp;')
@@ -12,7 +11,7 @@ export const esc = (str) =>
         .replace(/"/g, '&quot;');
 
 /**
- * Formate une durée en secondes → "HH:MM:SS".
+ * Formate une durée en secondes -> "HH:MM:SS".
  * @param {number} totalSec
  */
 export const formatUptime = (totalSec) => {
@@ -25,8 +24,8 @@ export const formatUptime = (totalSec) => {
 /**
  * Joue un bip synthétique via l'API Web Audio.
  * @param {number} freq      Fréquence de base (Hz)
- * @param {string} type      Type d'oscillateur ('square' | 'sawtooth' | 'sine')
- * @param {number} duration  Durée totale (secondes)
+ * @param {string} type      Type d'oscillateur
+ * @param {number} duration  Durée totale (secs)
  */
 export const playBeep = (freq, type, duration) => {
     try {
@@ -43,11 +42,11 @@ export const playBeep = (freq, type, duration) => {
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
         osc.start(ctx.currentTime);
         osc.stop(ctx.currentTime + duration);
-    } catch (_) { /* AudioContext non disponible */ }
+    } catch (_) { }
 };
 
 /**
- * Déclenche le téléchargement d'un snapshot depuis un élément <img>.
+ * Déclenche le téléchargement d'un snapshot depuis un élément <img>
  * @param {string} camId
  */
 export const downloadSnapshot = (camId) => {

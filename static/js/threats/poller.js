@@ -1,7 +1,5 @@
 /**
- * threats/poller.js
  * Polling des alertes menaces — interroge /api/threats toutes les 2 s.
- * Détecte les nouvelles alertes par diff du total et alimente la file de bannières.
  */
 
 import { fetchThreats, clearThreats as apiClear } from '../core/api.js';
@@ -18,7 +16,7 @@ const _tick = async () => {
         const newTotal = data.total || 0;
         const { threatTotal } = getState();
 
-        // Nouvelles alertes depuis le dernier tick → bannières
+        // Nouvelles alertes depuis le dernier tick -> banniEres
         if (newTotal > threatTotal) {
             const delta    = newTotal - threatTotal;
             const newItems = (data.alerts || []).slice(0, delta);
@@ -34,7 +32,7 @@ const _tick = async () => {
         _updateIndicators(data.counts || {}, newTotal);
         Panel.render(getState().threatAlerts, getState().activeFilter);
 
-    } catch (_) { /* backend inaccessible */ }
+    } catch (_) {}
 };
 
 export const clear = async (typeFilter = null) => {

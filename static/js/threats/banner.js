@@ -1,7 +1,5 @@
 /**
- * threats/banner.js
- * Bannière d'alerte en haut de l'écran — file d'attente FIFO,
- * une bannière s'auto-ferme après 7 s puis la suivante s'affiche.
+ * BanniEre d'alerte en haut de l'écran — modEle FIFO,
  */
 
 import { playBeep } from '../core/utils.js';
@@ -72,7 +70,7 @@ const _display = (alert) => {
     if (camEl)  camEl.textContent  = alert.cam_id;
     if (timeEl) timeEl.textContent = new Date(alert.timestamp).toLocaleTimeString('fr-FR');
     if (detsEl) detsEl.textContent =
-        Object.entries(alert.detections || {}).map(([k, v]) => `${k} ×${v}`).join('  ·  ') || '—';
+        Object.entries(alert.detections || {}).map(([k, v]) => `${k} x${v}`).join('  ·  ') || '—';
 
     banner.classList.add('show');
     clearTimeout(_timeout);
@@ -88,7 +86,7 @@ const _display = (alert) => {
         cfg.toastType);
 };
 
-// Bouton fermer de la bannière
+// Bouton de fermeture de la banniEre
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('threat-banner-close')?.addEventListener('click', () => {
         document.getElementById('threat-banner')?.classList.remove('show');

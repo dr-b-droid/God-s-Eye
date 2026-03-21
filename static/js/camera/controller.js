@@ -1,5 +1,4 @@
 /**
- * camera/controller.js
  * Orchestrateur des caméras — fait le lien entre l'API, l'état et les tuiles DOM.
  */
 
@@ -45,7 +44,7 @@ export const add = ({ label, source, sourceType }) => {
     Toast.show('Caméra ajoutée', meta.label, 'info');
 };
 
-// ── Démarrage / Arrêt ──────────────────────────────────────────────────────
+// ── Démarrage / Arret ──────────────────────────────────────────────────────
 export const toggle = (camId) => {
     const meta = state.getCameras().get(camId);
     if (!meta) return;
@@ -84,7 +83,7 @@ export const stop = async (camId) => {
     if (Viewer.getCamId() === camId) Viewer.close();
     tile.setInactive(camId);
     _updateGlobalUI();
-    Toast.show('Caméra arrêtée', meta.label, 'info');
+    Toast.show('Caméra arretée', meta.label, 'info');
 };
 
 export const stopAll = () => {
@@ -173,7 +172,5 @@ const _showPlaceholder = () => {
             </button>
         </div>`;
     grid?.appendChild(ph);
-    // Le listener sera ré-attaché par app.js via l'événement du bouton
-    document.getElementById('btn-add-ph')
-        ?.addEventListener('click', () => document.getElementById('btn-add-camera')?.click());
+    document.getElementById('btn-add-ph')?.addEventListener('click', () => document.getElementById('btn-add-camera')?.click());
 };

@@ -1,7 +1,6 @@
 """
-camera/manager.py
 Gestionnaire multi-caméras (singleton `manager`).
-Crée, démarre, arrête et interroge les CameraInstance.
+Crée, démarre, arrete et interroge les CameraInstances.
 """
 import threading
 import cv2

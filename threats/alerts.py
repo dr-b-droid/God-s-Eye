@@ -1,10 +1,9 @@
 """
-threats/alerts.py
 Gestion du cycle de vie des alertes menaces :
-  • Stockage en mémoire (deque par type, thread-safe)
-  • Sauvegarde snapshot JPEG
-  • Ecriture clip vidéo MP4 (asynchrone)
-  • Déclenchement des notifications Telegram
+  * Stockage en mémoire (deque par type, thread-safe)
+  * Sauvegarde snapshot JPEG
+  * Ecriture clip vidéo MP4 (asynchrone)
+  * Déclenchement des notifications Telegram
 """
 import uuid
 import threading
@@ -24,8 +23,8 @@ _lock  = threading.Lock()
 
 def create(threat_type: str, cam_id: str, detections: dict, snapshot: np.ndarray) -> dict:
     """
-    Crée une alerte, sauvegarde le snapshot immédiatement
-    et l'ajoute au store.  Retourne l'objet alerte.
+    Crée une alerte, sauvegarde le snapshot.  
+    Retourne l'objet alerte.
     """
     alert_id  = uuid.uuid4().hex[:12]
     timestamp = datetime.now().isoformat()
@@ -41,7 +40,7 @@ def create(threat_type: str, cam_id: str, detections: dict, snapshot: np.ndarray
         'timestamp':  timestamp,
         'detections': detections,
         'snapshot':   f'/threat_data/{snap_name}',
-        'video':      None,           # rempli par write_clip() une fois terminé
+        'video':      None,           
     }
 
     with _lock:
@@ -49,7 +48,7 @@ def create(threat_type: str, cam_id: str, detections: dict, snapshot: np.ndarray
 
     print(f"[{threat_type.upper()}] Alerte — CAM {cam_id} — {timestamp}")
 
-    # ── Notification Telegram (non bloquant) ──────────────────────────────
+    # ── Notification Telegram ──────────────────────────────
     try:
         from notifications.telegram import send_alert
         snap_path = THREATS_DIR / snap_name
@@ -61,8 +60,7 @@ def create(threat_type: str, cam_id: str, detections: dict, snapshot: np.ndarray
 
 
 def write_clip(alert: dict, frames: list) -> None:
-    """Ecrit un clip MP4 à partir des frames capturées, met à jour alert['video'],
-    puis envoie le clip sur Telegram si configuré."""
+    """Ecrit un clip MP4 à partir des frames capturées, met à jour alert['video'], envoie le clip sur Telegram"""
     if not frames:
         return
     try:
@@ -81,7 +79,7 @@ def write_clip(alert: dict, frames: list) -> None:
         alert['video'] = f'/threat_data/{fname}'
         print(f"[{t_type.upper()}] Clip → {fpath}")
 
-        # ── Notification Telegram : clip prêt ─────────────────────────────
+        # ── Notification Telegram : clip pret ─────────────────────────────
         try:
             from notifications.telegram import send_clip
             send_clip(alert, fpath)
@@ -95,7 +93,6 @@ def write_clip(alert: dict, frames: list) -> None:
 def get_all(type_filter: str | None = None) -> tuple[list, dict]:
     """
     Retourne (alertes, counts).
-    Si type_filter est fourni, ne retourne que les alertes de ce type.
     """
     with _lock:
         if type_filter and type_filter in _store:

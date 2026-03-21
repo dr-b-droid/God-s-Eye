@@ -1,15 +1,9 @@
-"""
-camera/instance.py
-Cycle de vie d'une caméra individuelle :
-  capture → inférence (via core.inference) → annotation → alerte → stream.
-"""
 import time
 import threading
 import cv2
 import numpy as np
 from collections import deque
 from datetime import datetime
-
 from core.config    import THREAT_REGISTRY, GLOBAL_CONFIG
 from core.inference import run_parallel
 from camera.annotator import annotate
@@ -29,7 +23,7 @@ class CameraInstance:
         self._thread         = None
         self._lock           = threading.Lock()
         self._current_frame  = None
-        self._last_annotated = None     # dernière frame annotée (réutilisée entre inférences)
+        self._last_annotated = None     # derniEre frame annotée (réutilisée entre inférences)
 
         self.stats = {
             'fps':          0.0,
@@ -90,29 +84,22 @@ class CameraInstance:
             print(f"[CAM {self.cam_id}] Démarré — source={self.source}")
             return {'success': True, 'message': 'Caméra démarrée'}
 
-    # ── Arrêt ──────────────────────────────────────────────────────────────────
+    # ── Arret ──────────────────────────────────────────────────────────────────
     def stop(self) -> dict:
         with self._lock:
             if not self.active:
-                return {'success': False, 'message': 'Caméra déjà arrêtée'}
+                return {'success': False, 'message': 'Caméra déjà arretée'}
             self.active = False
             if self._cap:
                 self._cap.release()
                 self._cap = None
             self._current_frame = None
             self.stats['status'] = 'stopped'
-            print(f"[CAM {self.cam_id}] Arrêtée")
-            return {'success': True, 'message': 'Caméra arrêtée'}
+            print(f"[CAM {self.cam_id}] Arretée")
+            return {'success': True, 'message': 'Caméra arretée'}
 
     # ── Boucle principale ──────────────────────────────────────────────────────
     def _loop(self):
-        """
-        Stratégie découplée capture / inférence :
-          • Toutes les frames sont lues et publiées dans _current_frame.
-          • L'inférence YOLO ne tourne que 1 frame sur `infer_every`.
-          • Entre deux inférences, la dernière frame annotée est réutilisée
-            (pas de frame brute visible → stream toujours fluide).
-        """
         frame_idx   = 0
         infer_every = max(1, GLOBAL_CONFIG.get('infer_every', 2))
 
@@ -127,7 +114,7 @@ class CameraInstance:
                 self._tick_fps()
                 self._pre_buffer.append(frame)
 
-                # ── Inférence parallèle ────────────────────────────────────────
+                # ── Inférence parallEle ────────────────────────────────────────
                 if frame_idx % infer_every == 0:
                     results = run_parallel(frame)
                     annotated, threat_info, all_dets, any_threat = annotate(

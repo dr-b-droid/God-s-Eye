@@ -1,5 +1,4 @@
 """
-notifications/config.py
 Chargement et persistance de la configuration des notifications (notifications.json).
 Stocke le token, le chat_id et les préférences d'envoi du bot Telegram.
 """
@@ -27,15 +26,14 @@ _DEFAULTS: dict = {
 
 
 def load() -> dict:
-    """Retourne la config complète des notifications (fichier + defaults manquants)."""
+    """Retourne la config complEte des notifications (fichier + defaults manquants)."""
     with _lock:
         if not _NOTIF_FILE.exists():
             return _deep_copy(_DEFAULTS)
         try:
             with open(_NOTIF_FILE, 'r', encoding='utf-8') as fh:
                 saved = json.load(fh)
-            # Fusionner avec les défaults pour ne jamais manquer une clé
-            return _merge(_DEFAULTS, saved)
+            return _merge(_DEFAULTS, saved) # Fusionner avec les défaults
         except Exception:
             return _deep_copy(_DEFAULTS)
 
@@ -48,12 +46,12 @@ def save(cfg: dict) -> None:
 
 
 def get_telegram() -> dict:
-    """Raccourci — retourne uniquement la section Telegram."""
+    """retourne uniquement la section Telegram."""
     return load().get('telegram', _deep_copy(_DEFAULTS['telegram']))
 
 
 def update_telegram(patch: dict) -> dict:
-    """Met à jour les champs Telegram fournis et persiste. Retourne la config complète."""
+    """Met à jour les champs Telegram fournis et persiste. Retourne la config complEte."""
     cfg = load()
     cfg['telegram'].update(patch)
     save(cfg)
@@ -66,7 +64,7 @@ def _deep_copy(d: dict) -> dict:
 
 
 def _merge(defaults: dict, overrides: dict) -> dict:
-    """Merge récursif — les clés manquantes dans overrides prennent la valeur du défaut."""
+    """ les clés manquantes dans overrides prennent la valeur du défaut."""
     result = _deep_copy(defaults)
     for k, v in overrides.items():
         if k in result and isinstance(result[k], dict) and isinstance(v, dict):

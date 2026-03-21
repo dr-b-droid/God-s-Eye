@@ -1,6 +1,5 @@
 /**
- * ui/toast.js
- * Système de notifications toast — indépendant de tout autre module.
+ * SystEme de notifications toast — indépendant de tout autre module.
  */
 
 import { esc } from '../core/utils.js';
@@ -13,7 +12,7 @@ const ICONS = {
 };
 
 /**
- * Affiche un toast pendant ~3,4 s puis le retire.
+ * Affiche un toast pendant ~3.5s
  * @param {string} title
  * @param {string} message
  * @param {'success'|'error'|'warning'|'info'} type
@@ -38,5 +37,5 @@ export const show = (title, message, type = 'info') => {
     setTimeout(() => {
         el.style.animation = 'slideOutRight 0.22s ease-out forwards';
         setTimeout(() => el.remove(), 240);
-    }, 3400);
+    }, 3500);
 };

@@ -1,14 +1,11 @@
 """
-camera/annotator.py
 Dessine les détections YOLO sur une frame et retourne les infos de menaces.
-Séparé de CameraInstance pour être testable indépendamment.
+Séparé de CameraInstance pour etre testable indépendamment.
 """
 import cv2
 import numpy as np
-
 from core.config       import THREAT_REGISTRY
 from core.model_loader import get_model
-
 
 def annotate(
     frame: np.ndarray,
@@ -18,15 +15,9 @@ def annotate(
 ) -> tuple[np.ndarray, dict]:
     """
     Applique les annotations sur `frame` à partir des résultats YOLO.
-
     Retourne :
         annotated   — frame annotée (np.ndarray)
         threat_info — { threat_type: { 'detected': bool, 'objects': dict } }
-
-    Optimisations appliquées :
-      • Pas d'addWeighted par boîte (trop lent en boucle).
-      • Un seul blending global si une menace est active.
-      • HUD minimal (2 putText).
     """
     out         = frame.copy()
     all_dets    = {}
@@ -53,7 +44,7 @@ def annotate(
             name_lower = name.lower()
             tid        = track_ids[i] if track_ids is not None else None
 
-            # Règle de déclenchement
+            # REgle de déclenchement
             if cfg['trigger_mode'] == 'any':
                 is_threat = name_lower not in cfg['ignore_kw']
             else:
@@ -70,13 +61,12 @@ def annotate(
             threat_info[t_type]['objects'][name]         = threat_info[t_type]['objects'].get(name, 0) + 1
             threat_info[t_type]['detected']              = True
 
-            # Boîte + étiquette
+            # Boite + étiquette
             cv2.rectangle(out, (x1, y1), (x2, y2), color, 2)
             label = f"#{tid} {name} {conf:.2f}" if tid else f"{name} {conf:.2f}"
             (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1)
             cv2.rectangle(out, (x1, y1 - th - 6), (x1 + tw + 2, y1), color, -1)
-            cv2.putText(out, label, (x1 + 1, y1 - 3),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
+            cv2.putText(out, label, (x1 + 1, y1 - 3), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
 
     # ── Overlay global si menace détectée ─────────────────────────────────────
     h_f, w_f   = out.shape[:2]
@@ -89,16 +79,14 @@ def annotate(
             if info['detected']:
                 cfg = THREAT_REGISTRY[t_type]
                 cv2.rectangle(ovl, (0, 0), (w_f - 1, h_f - 1), cfg['border_bgr'], 8)
-                cv2.putText(ovl, cfg['alert_text'], (10, y_txt),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, cfg['border_bgr'], 2)
+                cv2.putText(ovl, cfg['alert_text'], (10, y_txt),cv2.FONT_HERSHEY_SIMPLEX, 0.7, cfg['border_bgr'], 2) 
                 y_txt -= 30
         cv2.addWeighted(ovl, 0.85, out, 0.15, 0, out)
 
     # ── HUD compact ───────────────────────────────────────────────────────────
     fps_color = (0, 255, 0) if fps > 20 else (0, 165, 255) if fps > 10 else (0, 0, 255)
     cv2.rectangle(out, (0, 0), (200, 50), (0, 0, 0), -1)
-    cv2.addWeighted(out[:50, :200], 0.4,
-                    np.zeros((50, 200, 3), np.uint8), 0, 0, out[:50, :200])
+    cv2.addWeighted(out[:50, :200], 0.4, np.zeros((50, 200, 3), np.uint8), 0, 0, out[:50, :200])
     cv2.putText(out, f"CAM {cam_id}", (6, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (56, 189, 248), 1)
     cv2.putText(out, f"FPS {fps:.0f}",  (6, 38), cv2.FONT_HERSHEY_SIMPLEX, 0.50, fps_color, 1)
 

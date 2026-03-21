@@ -1,5 +1,4 @@
 /**
- * config/charts.js
  * Initialisation et mise à jour des graphiques Chart.js dans l'onglet Analytiques.
  */
 

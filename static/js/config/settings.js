@@ -1,6 +1,5 @@
 /**
- * config/settings.js
- * Panneau Configuration — chargement, sauvegarde des paramètres YOLO et caméra.
+ * Panneau Configuration — chargement, sauvegarde des paramEtres YOLO et caméra.
  */
 
 import { fetchConfig, saveConfig } from '../core/api.js';
@@ -38,13 +37,13 @@ export const save = async () => {
         const data = await saveConfig(cfg);
         Toast.show(
             data.success ? 'Configuration' : 'Erreur',
-            data.success ? 'Enregistrée avec succès' : (data.message || 'Erreur'),
+            data.success ? 'Enregistrée avec succEs' : (data.message || 'Erreur'),
             data.success ? 'success' : 'error',
         );
     } catch (_) { Toast.show('Erreur', 'Backend inaccessible', 'error'); }
 };
 
-// ── Helpers privés ─────────────────────────────────────────────────────────
+// ── Helpers vidéos ─────────────────────────────────────────────────────────
 const _fill = (cfg) => {
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
     const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };

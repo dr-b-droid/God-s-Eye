@@ -3,21 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GOD'S EYE — Système de Vidéosurveillance Multi-Menaces</title>
+    <title>GOD'S EYE — SystEme de Vidéosurveillance Multi-Menaces</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
 <div class="bg-scanlines"></div>
 <div class="bg-vignette"></div>
-
-<!-- ═══════════════════════════════════════════
-     BANNIÈRE D'ALERTE DYNAMIQUE (1 à la fois)
-     ═══════════════════════════════════════════ -->
+<!-- BanniEre d'alErte -->
 <div class="threat-banner" id="threat-banner">
     <div class="threat-banner-inner" id="threat-banner-inner">
         <div class="threat-banner-icon" id="threat-banner-icon">
-            <!-- icône injectée dynamiquement -->
+            <!-- icone injectée dynamiquement -->
         </div>
         <div class="threat-banner-content">
             <div class="threat-banner-title" id="threat-banner-title">MENACE DETECTEE</div>
@@ -27,13 +24,11 @@
                 &nbsp;·&nbsp;<span id="threat-banner-dets">—</span>
             </div>
         </div>
-        <button class="threat-banner-close" id="threat-banner-close" title="Fermer">✕</button>
+        <button class="threat-banner-close" id="threat-banner-close" title="Fermer">x</button>
     </div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     HEADER
-     ═══════════════════════════════════════════ -->
+<!-- header -->
 <header class="header" id="main-header">
     <div class="header-inner">
         <div class="logo">
@@ -110,12 +105,10 @@
     </div>
 </header>
 
-<!-- ═══════════════════════════════════════════
-     MAIN
-     ═══════════════════════════════════════════ -->
+<!-- Main  -->
 <main class="main">
 
-    <!-- ── TAB SURVEILLANCE ── -->
+    <!-- TAB SURVEILLANCE -->
     <div class="tab-content active" id="tab-surveillance">
         <div class="cam-toolbar" id="cam-toolbar">
             <div class="cam-toolbar-left">
@@ -131,7 +124,7 @@
                     <button class="layout-btn active" data-layout="1" title="1 caméra">
                         <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
                     </button>
-                    <button class="layout-btn" data-layout="2h" title="2 côte à côte">
+                    <button class="layout-btn" data-layout="2h" title="2 cote à cote">
                         <svg viewBox="0 0 16 16" fill="none">
                             <rect x="1" y="2" width="6" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/>
                             <rect x="9" y="2" width="6" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/>
@@ -143,7 +136,7 @@
                             <rect x="2" y="9" width="12" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
                         </svg>
                     </button>
-                    <button class="layout-btn" data-layout="4" title="4 caméras 2×2">
+                    <button class="layout-btn" data-layout="4" title="4 caméras 2x2">
                         <svg viewBox="0 0 16 16" fill="none">
                             <rect x="1" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
                             <rect x="9" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
@@ -151,7 +144,7 @@
                             <rect x="9" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
                         </svg>
                     </button>
-                    <button class="layout-btn" data-layout="6" title="6 caméras 3×2">
+                    <button class="layout-btn" data-layout="6" title="6 caméras 3x2">
                         <svg viewBox="0 0 16 16" fill="none">
                             <rect x="1"  y="1" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
                             <rect x="6"  y="1" width="4" height="6" rx="0.5" stroke="currentColor" stroke-width="1.3"/>
@@ -172,7 +165,7 @@
                 </button>
                 <button class="btn btn-ghost" id="btn-stop-all" disabled>
                     <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg>
-                    Tout Arrêter
+                    Tout Arreter
                 </button>
                 <button class="btn btn-primary" id="btn-add-camera">
                     <svg viewBox="0 0 16 16" fill="none">
@@ -204,7 +197,7 @@
         </div>
     </div>
 
-    <!-- ── TAB ANALYTIQUES ── -->
+    <!-- TAB ANALYTIQUES  -->
     <div class="tab-content" id="tab-stats">
         <div class="section-header">
             <div>
@@ -254,7 +247,7 @@
                     <div class="chart-wrap"><canvas id="detections-chart"></canvas></div>
                 </div>
                 <div class="chart-panel">
-                    <div class="chart-header"><span class="chart-title">Activité — Historique</span><span class="chart-tag">DERNIÈRES ENTREES</span></div>
+                    <div class="chart-header"><span class="chart-title">Activité — Historique</span><span class="chart-tag">DERNIERES ENTREES</span></div>
                     <div class="chart-wrap"><canvas id="history-chart"></canvas></div>
                 </div>
             </div>
@@ -316,15 +309,15 @@
     <div class="tab-content" id="tab-config">
         <div class="section-header">
             <div>
-                <h2 class="section-title">Configuration Système</h2>
-                <p class="section-desc">Paramètres globaux appliqués à toutes les caméras actives</p>
+                <h2 class="section-title">Configuration SystEme</h2>
+                <p class="section-desc">ParamEtres globaux appliqués à toutes les caméras actives</p>
             </div>
         </div>
         <div class="config-layout">
 
-            <!-- Modèles de menace actifs -->
+            <!-- ModEles de menace actifs -->
             <div class="config-group">
-                <div class="config-group-label">MODÈLES DE DETECTION ACTIFS</div>
+                <div class="config-group-label">MODELES DE DETECTION ACTIFS</div>
                 <div class="config-panel threat-models-info">
                     <div class="threat-model-row">
                         <div class="threat-model-icon threat-model-icon-violence">
@@ -355,9 +348,9 @@
                 </div>
             </div>
 
-            <!-- Paramètres d'inférence -->
+            <!-- ParamEtres d'inférence -->
             <div class="config-group">
-                <div class="config-group-label">PARAMÈTRES D'INFERENCE</div>
+                <div class="config-group-label">PARAMETRES D'INFERENCE</div>
                 <div class="config-panel">
                     <div class="form-row">
                         <label class="form-label" for="conf-threshold">
@@ -374,13 +367,12 @@
                             <span class="form-value" id="infer-size-value">320 px</span>
                         </label>
                         <select id="infer-size" class="form-control">
-                            <option value="192">192 px — Ultra rapide (GPU faible)</option>
-                            <option value="256">256 px — Très rapide</option>
-                            <option value="320" selected>320 px — Rapide ✦ Recommandé</option>
+                            <option value="192">192 px — Ultra rapide</option>
+                            <option value="256">256 px — Tres rapide</option>
+                            <option value="320" selected>320 px — Rapide</option>
                             <option value="416">416 px — Equilibré</option>
-                            <option value="640">640 px — Précis (GPU puissant)</option>
+                            <option value="640">640 px — Précis</option>
                         </select>
-                        <p class="form-hint">Résolution d'entrée du réseau de neurones. 320 px est ×2 plus rapide que 640 px.</p>
                     </div>
                     <div class="form-row">
                         <label class="form-label" for="infer-every">
@@ -389,7 +381,6 @@
                         </label>
                         <input type="range" id="infer-every" class="form-range" min="1" max="6" step="1" value="2">
                         <div class="range-labels"><span>1 — max précision</span><span>6 — max fluidité</span></div>
-                        <p class="form-hint">Le stream reste fluide entre chaque inférence. Augmentez si le CPU est saturé.</p>
                     </div>
                     <div class="form-row">
                         <label class="form-label toggle-label">
@@ -399,22 +390,22 @@
                                 <span class="toggle-slider"></span>
                             </div>
                         </label>
-                        <p class="form-hint">Désactivé par défaut — ajoute ~40 ms/frame. Activez uniquement si vous avez besoin d'IDs persistants.</p>
+                        <p class="form-hint">Désactivé par défaut — ajoute ~40 ms/frame. Activez uniquement en cas de besoin d'IDs persistants.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Paramètres caméra -->
             <div class="config-group">
-                <div class="config-group-label">PARAMÈTRES CAMERA</div>
+                <div class="config-group-label">PARAMETRES CAMERA</div>
                 <div class="config-panel">
                     <div class="form-row">
                         <label class="form-label" for="resolution">Résolution</label>
                         <select id="resolution" class="form-control">
-                            <option value="320,240">320 × 240 — Très rapide</option>
-                            <option value="640,480" selected>640 × 480 — Standard</option>
-                            <option value="1280,720">1280 × 720 — HD</option>
-                            <option value="1920,1080">1920 × 1080 — Full HD</option>
+                            <option value="320,240">320 x 240 — TrEs rapide</option>
+                            <option value="640,480" selected>640 x 480 — Standard</option>
+                            <option value="1280,720">1280 x 720 — HD</option>
+                            <option value="1920,1080">1920 x 1080 — Full HD</option>
                         </select>
                     </div>
                     <div class="form-row">
@@ -428,14 +419,12 @@
                 </div>
             </div>
 
-            <!-- ═══════════════════════════════════════
-                 NOTIFICATIONS TELEGRAM
-                 ═══════════════════════════════════════ -->
+            <!-- NOTIFICATIONS TELEGRAM -->
             <div class="config-group">
                 <div class="config-group-label">NOTIFICATIONS À DISTANCE</div>
                 <div class="config-panel notif-panel">
 
-                    <!-- En-tête avec badge statut -->
+                    <!-- En-tete avec badge statut -->
                     <div class="notif-header">
                         <div class="notif-header-left">
                             <div class="notif-icon">
@@ -480,7 +469,7 @@
                             </label>
                             <input type="text" id="tg-chat-id" class="form-control"
                                    placeholder="-100123456789 ou 123456789" disabled>
-                            <p class="form-hint">ID de votre compte, groupe ou canal. Préfixe -100 pour les groupes/canaux.</p>
+                            <p class="form-hint">ID de votre compte Télégram.</p>
                         </div>
                     </div>
 
@@ -504,7 +493,7 @@
                             </div>
                             <span>
                                 <div class="notif-pref-label">Clip vidéo</div>
-                                <div class="notif-pref-hint">Séquence de ~3 s après l'alerte</div>
+                                <div class="notif-pref-hint">Séquence de ~3 s apres l'alerte</div>
                             </span>
                         </label>
                         <div class="notif-pref-title" style="margin-top:10px">Types de menaces</div>

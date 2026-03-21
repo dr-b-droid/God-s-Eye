@@ -1,8 +1,5 @@
 /**
- * app.js — Point d'entrée de GOD'S EYE
  *
- * Ce fichier ne contient AUCUNE logique métier.
- * Il câble les modules entre eux et initialise les listeners globaux.
  *
  * Architecture :
  *   core/       api · state · utils
@@ -10,20 +7,21 @@
  *   camera/     tile · controller · poller
  *   threats/    banner · panel · poller
  *   config/     settings · charts
+ * Fonction: cable les modules entre eux et initialise les listeners globaux.
  */
 
-import * as Nav          from './ui/nav.js';
-import * as Modal        from './ui/modal.js';
-import * as Viewer       from './ui/viewer.js';
-import * as Camera       from './camera/controller.js';
-import * as CamPoller    from './camera/poller.js';
-import * as Threats      from './threats/poller.js';
-import * as Panel        from './threats/panel.js';
-import * as Settings     from './config/settings.js';
-import * as Charts       from './config/charts.js';
-import * as TelegramCfg  from './notifications/telegram.js';
+import * as Nav from './ui/nav.js';
+import * as Modal from './ui/modal.js';
+import * as Viewer from './ui/viewer.js';
+import * as Camera from './camera/controller.js';
+import * as CamPoller from './camera/poller.js';
+import * as Threats from './threats/poller.js';
+import * as Panel from './threats/panel.js';
+import * as Settings from './config/settings.js';
+import * as Charts from './config/charts.js';
+import * as TelegramCfg from './notifications/telegram.js';
 import { getState, setState } from './core/state.js';
-import { downloadSnapshot }   from './core/utils.js';
+import { downloadSnapshot } from './core/utils.js';
 
 // ── Initialisation ─────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {
@@ -44,14 +42,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('btn-add-camera')?.addEventListener('click', Modal.open);
 
     // Toolbar
-    document.getElementById('btn-stop-all')
-        ?.addEventListener('click', Camera.stopAll);
-    document.getElementById('btn-grid-fs')
-        ?.addEventListener('click', _toggleFullscreen);
-    document.getElementById('btn-exit-fs')
-        ?.addEventListener('click', _toggleFullscreen);
-    document.getElementById('btn-refresh-stats')
-        ?.addEventListener('click', Charts.refresh);
+    document.getElementById('btn-stop-all')?.addEventListener('click', Camera.stopAll);
+    document.getElementById('btn-grid-fs')?.addEventListener('click', _toggleFullscreen);
+    document.getElementById('btn-exit-fs')?.addEventListener('click', _toggleFullscreen);
+    document.getElementById('btn-refresh-stats')?.addEventListener('click', Charts.refresh);
 
     // Layouts de grille
     document.querySelectorAll('.layout-btn').forEach(btn => {
@@ -69,10 +63,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     // Boutons "Effacer" les alertes
-    document.getElementById('btn-clear-threats')
-        ?.addEventListener('click', _onClearThreats);
-    document.getElementById('btn-clear-all-threats')
-        ?.addEventListener('click', () => Threats.clear(null));
+    document.getElementById('btn-clear-threats')?.addEventListener('click', _onClearThreats);
+    document.getElementById('btn-clear-all-threats')?.addEventListener('click', () => Threats.clear(null));
 
     // Configuration YOLO + caméra
     Settings.init();
@@ -82,7 +74,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     TelegramCfg.init();
     await TelegramCfg.load();
 
-    // Charts (initialisés APRÈS que Chart.js est chargé via CDN)
+    // Charts (initialisés APRES que Chart.js est chargé via CDN)
     Charts.init();
 
     // Démarrer les pollings
@@ -99,7 +91,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.addEventListener('keydown', _onKeyDown);
 });
 
-// ── Filtres menaces (handler nommé = pas d'async dans forEach) ─────────────
+// ── Filtres menaces ─────────────
 const _onFilterClick = (e) => {
     const btn = e.currentTarget;
     document.querySelectorAll('.threat-filter-btn').forEach(b => b.classList.remove('active'));
@@ -143,8 +135,8 @@ const _onKeyDown = (e) => {
             if (Viewer.isOpen()) downloadSnapshot(Viewer.getCamId());
             break;
         case 'escape':
-            if (Viewer.isOpen())      Viewer.close();
-            else if (_fullscreen)     _toggleFullscreen();
+            if (Viewer.isOpen()) Viewer.close();
+            else if (_fullscreen) _toggleFullscreen();
             break;
     }
 };

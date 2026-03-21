@@ -1,7 +1,6 @@
 """
-core/config.py
 Constantes globales, registre des menaces et configuration runtime.
-Toute valeur modifiable à chaud vit dans GLOBAL_CONFIG.
+Toute valeur modifiable est dans GLOBAL_CONFIG.
 """
 from pathlib import Path
 
@@ -15,8 +14,8 @@ MODELS_DIR.mkdir(exist_ok=True)
 THREATS_DIR.mkdir(exist_ok=True)
 
 # ── Registre des menaces ───────────────────────────────────────────────────────
-# Chaque entrée décrit un type de menace : modèle YOLO associé, règles de
-# déclenchement, couleurs d'annotation et paramètres d'enregistrement.
+# Chaque entrée décrit un type de menace : modEle YOLO associé, rEgles de
+# déclenchement, couleurs d'annotation et paramEtres d'enregistrement.
 THREAT_REGISTRY: dict = {
     'violence': {
         'model_file':   'Yolo_nano_weights.pt',
@@ -40,7 +39,7 @@ THREAT_REGISTRY: dict = {
         'model_file':   'fire_best.pt',
         'label':        'Incendie / Fumée',
         'alert_text':   'FEU / FUMEE DETECTE',
-        'trigger_mode': 'any',              # tout objet détecté = menace (modèle spécialisé)
+        'trigger_mode': 'any',              # tout objet détecté = menace (modEle spécialisé)
         'trigger_kw': {
             'fire', 'smoke', 'flame', 'feu', 'fumee', 'fumée',
             'incendie', 'burning', 'fume',
@@ -59,7 +58,7 @@ GLOBAL_CONFIG: dict = {
     'enable_tracking': False,   # désactivé par défaut — tracking ajoute ~40 ms/frame
     'resolution':      [640, 480],
     'fps_limit':       30,
-    'infer_size':      320,     # résolution d'entrée YOLO (320 = ×2 plus rapide que 640)
+    'infer_size':      320,     # résolution d'entrée YOLO (320 = x2 plus rapide que 640)
     'infer_every':     2,       # inférer 1 frame sur N, afficher toutes les frames
     'jpeg_quality':    75,      # qualité du stream MJPEG
 }

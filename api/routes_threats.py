@@ -1,5 +1,4 @@
 """
-api/routes_threats.py
 Routes Flask liées aux alertes menaces :
   GET  /api/threats               — toutes les alertes (filtre optionnel ?type=)
   POST /api/threats/clear         — vider le store

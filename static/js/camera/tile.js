@@ -1,14 +1,13 @@
 /**
- * camera/tile.js
- * Crée et gère le DOM d'une tuile caméra dans la grille.
+ * Crée et gEre le DOM d'une tuile caméra dans la grille.
  */
 
 import { esc, formatUptime } from '../core/utils.js';
 
 /**
- * Crée et insère une tuile dans #cam-grid.
+ * Crée et insEre une tuile dans #cam-grid.
  * @param {object}   meta        Métadonnées de la caméra.
- * @param {Function} onStart     Callback démarrage/arrêt.
+ * @param {Function} onStart     Callback démarrage/arret.
  * @param {Function} onRemove    Callback suppression.
  * @param {Function} onExpand    Callback ouverture visionneuse.
  * @param {Function} onSnapshot  Callback capture.
@@ -110,7 +109,7 @@ export const setActive = (camId, label) => {
         btn.innerHTML = `
             <svg viewBox="0 0 12 12" fill="none">
                 <rect x="1" y="1" width="10" height="10" rx="1" fill="currentColor"/>
-            </svg> Arrêter`;
+            </svg> Arreter`;
     }
     const snap = document.getElementById(`snapbtn-${camId}`);
     if (snap) snap.disabled = false;
@@ -140,7 +139,7 @@ export const setInactive = (camId) => {
     if (uptime) uptime.textContent = '—';
 };
 
-/** Met à jour les badges et l'uptime dans l'en-tête de la tuile. */
+/** Met à jour les badges et l'uptime dans l'en-tete de la tuile. */
 export const updateStats = (camId, fps, threats, startedAt) => {
     const fpsEl = document.getElementById(`fps-${camId}`);
     if (fpsEl) fpsEl.textContent = `${(fps || 0).toFixed(1)} FPS`;

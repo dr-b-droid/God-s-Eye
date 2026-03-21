@@ -1,5 +1,4 @@
 /**
- * ui/viewer.js
  * Visionneuse plein écran d'une caméra individuelle.
  */
 
@@ -66,7 +65,7 @@ const _statsTick = async (camId) => {
         const dets = s.detections || {};
         if (el('cam-viewer-dets'))
             el('cam-viewer-dets').textContent =
-                Object.entries(dets).map(([k, v]) => `${k} ×${v}`).join('   ·   ') || '—';
+                Object.entries(dets).map(([k, v]) => `${k} x${v}`).join('   ·   ') || '—';
 
         const meta = getCameras().get(camId);
         if (meta?.startedAt && el('cam-viewer-uptime'))

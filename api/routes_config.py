@@ -1,9 +1,8 @@
 """
-api/routes_config.py
-Routes Flask liées à la configuration et aux modèles :
+Routes Flask liées à la configuration et aux modEles :
   GET  /api/config   — lire la config courante
   POST /api/config   — mettre à jour la config
-  GET  /api/models   — lister les modèles disponibles
+  GET  /api/models   — lister les modEles disponibles
 """
 from flask import Blueprint, jsonify, request
 

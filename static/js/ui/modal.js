@@ -1,5 +1,4 @@
 /**
- * ui/modal.js
  * Modal "Ajouter une caméra" — gestion ouverture / fermeture / validation.
  */
 

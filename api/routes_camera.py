@@ -1,10 +1,9 @@
 """
-api/routes_camera.py
 Routes Flask liées aux caméras :
   GET  /video_feed          — flux MJPEG
   POST /api/start           — démarrer une caméra
-  POST /api/stop            — arrêter une caméra
-  POST /api/stop_all        — arrêter toutes les caméras
+  POST /api/stop            — arreter une caméra
+  POST /api/stop_all        — arreter toutes les caméras
   GET  /api/stats           — statistiques (une ou toutes)
   GET  /api/history         — historique de détection
   GET  /api/cameras         — config sauvegardée
@@ -13,7 +12,6 @@ Routes Flask liées aux caméras :
 import time
 import cv2
 from flask import Blueprint, Response, jsonify, request
-
 from core.config         import GLOBAL_CONFIG
 from camera.manager      import manager
 from camera.persistence  import load as load_cameras, save as save_cameras
@@ -30,8 +28,7 @@ def _generate_stream(cam_id: str):
         frame = manager.get_frame(cam_id)
         ret, buf = cv2.imencode('.jpg', frame, encode_params)
         if ret:
-            yield (b'--frame\r\nContent-Type: image/jpeg\r\n\r\n'
-                   + buf.tobytes() + b'\r\n')
+            yield (b'--frame\r\nContent-Type: image/jpeg\r\n\r\n' + buf.tobytes() + b'\r\n')
         time.sleep(0.020)
 
 
@@ -40,8 +37,7 @@ def video_feed():
     cam_id = request.args.get('cam_id', '')
     if not cam_id:
         return jsonify({'error': 'cam_id manquant'}), 400
-    return Response(_generate_stream(cam_id),
-                    mimetype='multipart/x-mixed-replace; boundary=frame')
+    return Response(_generate_stream(cam_id), mimetype='multipart/x-mixed-replace; boundary=frame')
 
 
 # ── Cycle de vie caméra ───────────────────────────────────────────────────────

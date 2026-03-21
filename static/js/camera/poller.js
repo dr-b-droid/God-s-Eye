@@ -1,6 +1,5 @@
 /**
- * camera/poller.js
- * Polling des statistiques caméra — interroge /api/stats toutes les 1,2 s
+ * Polling des statistiques caméra — interroge /api/stats toutes les 1.2 s
  * et met à jour les badges des tuiles actives.
  */
 
@@ -8,7 +7,7 @@ import { fetchStats } from '../core/api.js';
 import { getCameras } from '../core/state.js';
 import * as tile      from './tile.js';
 
-let _kpiCallback = null;   // appelé avec { avgFps, totalFrames, activeCams }
+let _kpiCallback = null; 
 
 /** Démarre la boucle de polling. */
 export const start = (onKpiUpdate) => {

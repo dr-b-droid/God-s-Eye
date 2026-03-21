@@ -1,11 +1,9 @@
 /**
- * core/state.js
- * Etat centralisé de l'application — source de vérité unique.
- * Pas de framework : simple objet partagé + callbacks d'abonnement.
+ * Etat centralisé de l'application
  */
 
 const _state = {
-    cameras:      new Map(),   // camId → { camId, label, source, sourceType, running, startedAt, uptimeInterval }
+    cameras:      new Map(),   // camId -> { camId, label, source, sourceType, running, startedAt, uptimeInterval }
     nextSeq:      1,
     fullscreen:   false,
     viewerCamId:  null,
@@ -19,10 +17,10 @@ const _state = {
 
 const _listeners = new Set();
 
-/** Retourne une copie shallow de l'état (lecture seule externe). */
+/** Retourne une copie de l'état*/
 export const getState = () => ({ ..._state });
 
-/** Retourne directement la Map cameras (référence, non copiée). */
+/** Retourne la Map cameras */
 export const getCameras = () => _state.cameras;
 
 /** Applique un patch partiel à l'état et notifie les listeners. */

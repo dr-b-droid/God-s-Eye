@@ -890,7 +890,7 @@ body {
 }
 
 /* ─────────────────────────────────────────────
-   BANNIÈRE D'ALERTE MENACE DYNAMIQUE
+   BANNIERE D'ALERTE MENACE DYNAMIQUE
 ───────────────────────────────────────────── */
 .threat-banner {
     position: fixed;
@@ -2399,7 +2399,7 @@ body.fullscreen .exit-fs-btn {
     gap: 16px !important;
 }
 
-/* En-tête */
+/* En-tete */
 .notif-header {
     display: flex;
     align-items: center;

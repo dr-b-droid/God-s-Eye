@@ -1,10 +1,8 @@
 """
-notifications/telegram.py
 Client Telegram Bot pour GOD'S EYE.
-
-Fonctions publiques :
+Fonctions:
   send_alert(alert, snap_path)  — envoie une alerte (texte + snapshot) dans un thread
-  send_clip(alert, clip_path)   — envoie le clip vidéo une fois prêt
+  send_clip(alert, clip_path)   — envoie le clip vidéo une fois pret
   test(token, chat_id)          — vérifie que les credentials sont valides
 """
 import threading
@@ -18,7 +16,7 @@ from notifications.config import get_telegram
 _BASE = 'https://api.telegram.org/bot{token}'
 _TIMEOUT = 15  # secondes
 
-# Emojis et préfixes par type de menace
+# préfixes par type de menace
 _THREAT_META = {
     'violence': {'emoji': '', 'label': 'VIOLENCE DETECTEE'},
     'fire':     {'emoji': '', 'label': 'FEU / FUMEE DETECTE'},
@@ -30,8 +28,6 @@ _THREAT_META = {
 def send_alert(alert: dict, snap_path: Path | None = None) -> None:
     """
     Envoie une notification d'alerte dans un thread daemon (non bloquant).
-    - Toujours : message texte formaté
-    - Si send_snapshot=True ET snap_path existe : photo jointe
     """
     threading.Thread(target=_send_alert_sync, args=(alert, snap_path), daemon=True).start()
 
@@ -51,13 +47,10 @@ def test(token: str, chat_id: str) -> dict:
     if not token or not chat_id:
         return {'success': False, 'message': 'Token ou Chat ID manquant.'}
 
-    text = (
-        ' *GOD\'S EYE — Test de connexion*\n'
-        'Les notifications Telegram sont correctement configurées.'
-    )
+    text = ( ' *GOD\'S EYE — Test de connexion*\n' 'Les notifications Telegram sont correctement configurées.')
     result = _send_message(token, chat_id, text)
     if result.get('ok'):
-        return {'success': True, 'message': 'Message de test envoyé avec succès !'}
+        return {'success': True, 'message': 'Message de test envoyé avec succEs !'}
     err = result.get('description', 'Erreur inconnue')
     return {'success': False, 'message': f'Telegram API : {err}'}
 
@@ -84,7 +77,7 @@ def _send_alert_sync(alert: dict, snap_path: Path | None) -> None:
 
     # Formatage du message
     ts      = datetime.fromisoformat(alert['timestamp']).strftime('%d/%m/%Y %H:%M:%S')
-    dets    = ', '.join(f"{k} ×{v}" for k, v in (alert.get('detections') or {}).items()) or '—'
+    dets    = ', '.join(f"{k} x {v}" for k, v in (alert.get('detections') or {}).items()) or '—'
     text    = (
         f"{meta['emoji']} *{meta['label']}*\n"
         f"━━━━━━━━━━━━━━━━━━━\n"
@@ -153,7 +146,6 @@ def _send_photo(token: str, chat_id: str, path: Path, caption: str = '') -> dict
         data = r.json()
         if not data.get('ok'):
             print(f'[TELEGRAM] sendPhoto error : {data.get("description")}')
-            # Fallback : envoyer le texte seul
             _send_message(token, chat_id, caption)
         return data
     except Exception as exc:
@@ -170,7 +162,7 @@ def _send_video(token: str, chat_id: str, path: Path, caption: str = '') -> dict
                 data={'chat_id': chat_id, 'caption': caption, 'parse_mode': 'Markdown',
                       'supports_streaming': True},
                 files={'video': f},
-                timeout=60,   # clips peuvent être lourds
+                timeout=60,
             )
         data = r.json()
         if not data.get('ok'):

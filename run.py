@@ -1,11 +1,10 @@
 """
-run.py — Point d'entrée de GOD'S EYE
+Script de lancement de God's Eye
 """
 import threading
 from api            import create_app
 from core.config    import MODELS_DIR, THREATS_DIR, CAMERAS_FILE, THREAT_REGISTRY
 from core.model_loader import preload_all
-
 
 def _banner():
     print("\n" + "=" * 60)

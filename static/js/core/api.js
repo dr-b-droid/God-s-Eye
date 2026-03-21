@@ -1,7 +1,5 @@
 /**
- * core/api.js
- * Couche d'abstraction HTTP — centralise tous les appels fetch vers le backend.
- * Chaque fonction retourne la donnée désérialisée ou lève une Error.
+ * Couche HTTP — centralise tous les appels fetch vers le backend.
  */
 
 const _json = (res) => {

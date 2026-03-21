@@ -1,7 +1,6 @@
 /**
- * notifications/telegram.js
  * Panneau de configuration et de test du bot Telegram.
- * Gère : chargement config, sauvegarde, test de connexion, indicateur de statut.
+ * Fonction : chargement config, sauvegarde, test de connexion, indicateur de statut.
  */
 
 import * as Toast from '../ui/toast.js';

@@ -1,5 +1,4 @@
 /**
- * threats/panel.js
  * Rendu du panneau "Historique des Menaces" dans l'onglet Analytiques.
  */
 
@@ -33,7 +32,7 @@ export const render = (alerts, filter = 'all') => {
 const _cardHTML = (a) => {
     const typeLabel = _LABELS[a.type] ?? a.type.toUpperCase();
     const dets      = Object.entries(a.detections || {})
-        .map(([k, v]) => `${esc(k)} ×${v}`).join(' · ') || '—';
+        .map(([k, v]) => `${esc(k)} x${v}`).join(' · ') || '—';
 
     const snapHtml = a.snapshot
         ? `<div class="threat-media-block">

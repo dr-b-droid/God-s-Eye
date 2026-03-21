@@ -1,6 +1,5 @@
 /**
- * ui/nav.js
- * Navigation par onglets, horloge système et badge des menaces dans la nav.
+ * Navigation par onglets, horloge systEme et badge des menaces dans la navbar.
  */
 
 export const init = ({ onTabChange } = {}) => {
@@ -41,7 +40,7 @@ export const updateThreatBadge = (total) => {
     badge.style.display  = total > 0 ? 'inline-flex' : 'none';
 };
 
-// ── Badge statut système ───────────────────────────────────────────────────
+// ── Badge statut systEme ───────────────────────────────────────────────────
 export const updateSystemStatus = (anyRunning) => {
     const badge = document.getElementById('sys-status-badge');
     const text  = document.getElementById('sys-status-text');

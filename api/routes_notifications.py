@@ -1,5 +1,4 @@
 """
-api/routes_notifications.py
 Routes Flask pour la gestion des notifications :
   GET  /api/notifications/config          — lire la config
   POST /api/notifications/config          — mettre à jour la config
@@ -35,8 +34,7 @@ def api_test_telegram():
     token   = data.get('token', '').strip()
     chat_id = data.get('chat_id', '').strip()
 
-    # Si token/chat_id fournis en body → tester ces valeurs (avant sauvegarde)
-    # Sinon → utiliser la config sauvegardée
+   #Utiliser le token sauvegarder ou celui en body (chat_id)
     if not token or not chat_id:
         from notifications.config import get_telegram
         cfg     = get_telegram()

@@ -1,5 +1,4 @@
 """
-camera/persistence.py
 Chargement et sauvegarde de la liste des caméras configurées (cameras.json).
 """
 import json
