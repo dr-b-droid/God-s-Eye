@@ -1,19 +1,33 @@
 /**
  * threats/panel.js
  * Rendu du panneau "Historique des Menaces" dans l'onglet Analytiques.
+ * Cards redessinées, grille responsive adaptative.
  */
 
 import { esc } from '../core/utils.js';
 
-const _LABELS = {
-    violence: 'VIOLENCE',
-    fire:     'INCENDIE / FUMEE',
+const _META = {
+    violence: {
+        label:    'VIOLENCE',
+        icon: `<svg viewBox="0 0 16 16" fill="none">
+            <path d="M8 2L2 14h12L8 2z" stroke="currentColor" stroke-width="1.5"
+                  stroke-linejoin="round" fill="rgba(239,68,68,0.15)"/>
+            <path d="M8 6.5v3M8 11.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>`,
+    },
+    fire: {
+        label:    'INCENDIE / FUMÉE',
+        icon: `<svg viewBox="0 0 16 16" fill="none">
+            <path d="M8 1C8 1 11 5 11 8C11 10.2 9 12 8 12C7 12 5 10.2 5 8C5 5 8 1 8 1Z"
+                  stroke="currentColor" stroke-width="1.3"/>
+            <path d="M8 15C10.8 15 13 12.8 13 10C13 8 11.5 6.5 10.5 5.5C10 7.5 9 9 8 9C7 9 6 7.5 5.5 5.5C4.5 6.5 3 8 3 10C3 12.8 5.2 15 8 15Z"
+                  stroke="currentColor" stroke-width="1.3"/>
+        </svg>`,
+    },
 };
 
 /**
- * Re-rend la liste filtrée des alertes.
- * @param {Array}  alerts  Tableau complet des alertes.
- * @param {string} filter  'all' | 'violence' | 'fire'
+ * Re-rend la liste filtrée des alertes dans une grille adaptative.
  */
 export const render = (alerts, filter = 'all') => {
     const container = document.getElementById('threats-alerts-list');
@@ -22,70 +36,101 @@ export const render = (alerts, filter = 'all') => {
     const filtered = filter === 'all' ? alerts : alerts.filter(a => a.type === filter);
 
     if (!filtered.length) {
-        container.innerHTML = '<div class="log-empty">Aucune alerte détectée.</div>';
+        container.innerHTML = `
+            <div class="alerts-empty">
+                <svg viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M24 14v12M24 32h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <p>Aucune alerte détectée</p>
+            </div>`;
+        // Adapter la grille pour l'état vide
+        container.dataset.count = '0';
         return;
     }
+
+    // Indiquer le nombre pour l'adaptation CSS
+    container.dataset.count = String(filtered.length);
 
     container.innerHTML = filtered.map(_cardHTML).join('');
 };
 
-// ── Carte individuelle ─────────────────────────────────────────────────────
+// ── Carte individuelle redessinée ──────────────────────────────────────────
 const _cardHTML = (a) => {
-    const typeLabel = _LABELS[a.type] ?? a.type.toUpperCase();
-    const dets      = Object.entries(a.detections || {})
-        .map(([k, v]) => `${esc(k)} ×${v}`).join(' · ') || '—';
+    const meta     = _META[a.type] ?? { label: a.type.toUpperCase(), icon: '' };
+    const dets     = Object.entries(a.detections || {})
+        .map(([k, v]) => `<span class="det-chip">${esc(k)}<em>${v}</em></span>`)
+        .join('') || '<span class="det-chip det-chip--empty">—</span>';
+
+    const timeStr  = new Date(a.timestamp).toLocaleString('fr-FR', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+    });
 
     const snapHtml = a.snapshot
-        ? `<div class="threat-media-block">
-               <div class="threat-media-label">
-                   <svg viewBox="0 0 14 14" fill="none">
-                       <rect x="1" y="2" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.3"/>
-                       <circle cx="7" cy="7" r="2.5" stroke="currentColor" stroke-width="1.3"/>
+        ? `<div class="alert-media-block">
+               <div class="alert-media-label">
+                   <svg viewBox="0 0 12 12" fill="none">
+                       <rect x="1" y="2" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                       <circle cx="6" cy="6" r="2" stroke="currentColor" stroke-width="1.2"/>
                    </svg>
-                   Capture d'écran
+                   Capture
                </div>
-               <img class="threat-snap" src="${esc(a.snapshot)}" alt="Snapshot"
+               <img class="alert-snap" src="${esc(a.snapshot)}" alt="Snapshot"
+                    loading="lazy"
                     onclick="window.open('${esc(a.snapshot)}','_blank')">
            </div>`
         : '';
 
     const videoHtml = a.video
-        ? `<div class="threat-media-block">
-               <div class="threat-media-label">
-                   <svg viewBox="0 0 14 14" fill="none">
-                       <polygon points="2,1 13,7 2,13" fill="currentColor"/>
+        ? `<div class="alert-media-block">
+               <div class="alert-media-label">
+                   <svg viewBox="0 0 12 12" fill="none">
+                       <polygon points="1,1 11,6 1,11" fill="currentColor"/>
                    </svg>
-                   Séquence vidéo
+                   Séquence
                </div>
-               <video class="threat-video" src="${esc(a.video)}" controls muted playsinline></video>
+               <video class="alert-video" src="${esc(a.video)}" controls muted playsinline
+                      preload="none"></video>
            </div>`
-        : `<div class="threat-media-block">
-               <div class="threat-media-label">
-                   <svg viewBox="0 0 14 14" fill="none">
-                       <polygon points="2,1 13,7 2,13" fill="currentColor"/>
+        : `<div class="alert-media-block">
+               <div class="alert-media-label">
+                   <svg viewBox="0 0 12 12" fill="none">
+                       <polygon points="1,1 11,6 1,11" fill="currentColor"/>
                    </svg>
-                   Séquence vidéo
+                   Séquence
                </div>
-               <div class="threat-video-pending">
+               <div class="alert-video-pending">
                    <svg viewBox="0 0 24 24" fill="none">
                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                    </svg>
-                   Enregistrement en cours…
+                   Enregistrement…
                </div>
            </div>`;
 
     return `
-        <div class="threat-alert-card type-${esc(a.type)}">
-            <div class="threat-alert-header">
-                <span class="threat-alert-type-badge">${typeLabel}</span>
-                <span class="threat-alert-cam">${esc(a.cam_id)}</span>
-                <span class="threat-alert-time">${new Date(a.timestamp).toLocaleString('fr-FR')}</span>
-                <span class="threat-alert-dets">${dets}</span>
-            </div>
-            <div class="threat-alert-media">
-                ${snapHtml}
-                ${videoHtml}
+        <div class="alert-card alert-card--${esc(a.type)}">
+            <div class="alert-card-accent"></div>
+            <div class="alert-card-body">
+                <div class="alert-card-header">
+                    <div class="alert-type-badge">
+                        <span class="alert-type-icon">${meta.icon}</span>
+                        <span class="alert-type-label">${meta.label}</span>
+                    </div>
+                    <div class="alert-card-meta">
+                        <span class="alert-cam-id">
+                            <svg viewBox="0 0 12 12" fill="none">
+                                <rect x="1" y="2" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                                <circle cx="6" cy="6" r="2" stroke="currentColor" stroke-width="1.2"/>
+                            </svg>
+                            ${esc(a.cam_id)}
+                        </span>
+                        <span class="alert-time">${timeStr}</span>
+                    </div>
+                </div>
+                <div class="alert-detections">${dets}</div>
+                <div class="alert-media">${snapHtml}${videoHtml}</div>
             </div>
         </div>`;
 };

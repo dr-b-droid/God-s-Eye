@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GOD'S EYE — Système de Vidéosurveillance Multi-Menaces</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_additions.css') }}">
 </head>
 <body>
 
@@ -16,9 +17,7 @@
      ═══════════════════════════════════════════ -->
 <div class="threat-banner" id="threat-banner">
     <div class="threat-banner-inner" id="threat-banner-inner">
-        <div class="threat-banner-icon" id="threat-banner-icon">
-            <!-- icône injectée dynamiquement -->
-        </div>
+        <div class="threat-banner-icon" id="threat-banner-icon"></div>
         <div class="threat-banner-content">
             <div class="threat-banner-title" id="threat-banner-title">MENACE DETECTEE</div>
             <div class="threat-banner-info">
@@ -54,26 +53,6 @@
             </div>
         </div>
 
-        <!-- Indicateurs de menaces actives dans le header -->
-        <div class="header-threat-indicators" id="header-threats">
-            <div class="threat-indicator" id="indicator-violence" data-type="violence">
-                <svg viewBox="0 0 14 14" fill="none">
-                    <path d="M7 1L1 13h12L7 1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-                    <path d="M7 5.5v3M7 10h.01" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-                </svg>
-                <span>Violence</span>
-                <span class="indicator-count" id="count-violence">0</span>
-            </div>
-            <div class="threat-indicator threat-indicator-fire" id="indicator-fire" data-type="fire">
-                <svg viewBox="0 0 14 14" fill="none">
-                    <path d="M7 1C7 1 9 4 9 6.5C9 8.5 7 10 7 10C7 10 5 8.5 5 6.5C5 4 7 1 7 1Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
-                    <path d="M7 13C9.2 13 11 11.2 11 9C11 7.5 10 6 9 5.5C9 7 8 8 7 8C6 8 5 7 5 5.5C4 6 3 7.5 3 9C3 11.2 4.8 13 7 13Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
-                </svg>
-                <span>Incendie</span>
-                <span class="indicator-count" id="count-fire">0</span>
-            </div>
-        </div>
-
         <nav class="nav">
             <button class="nav-link active" data-tab="surveillance">
                 <svg class="nav-icon" viewBox="0 0 20 20" fill="none">
@@ -103,7 +82,7 @@
         <div class="header-status">
             <div class="sys-clock" id="sys-clock">--:--:--</div>
             <div class="sys-badge" id="sys-status-badge">
-                <span class="sys-dot"></span> 
+                <span class="sys-dot"></span>
                 <span id="sys-status-text">STANDBY</span>
             </div>
         </div>
@@ -260,7 +239,6 @@
             </div>
 
             <!-- Panneau alertes menaces -->
-
             <div class="threats-panel">
                 <div class="threats-panel-header">
                     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -271,7 +249,6 @@
                             </svg>
                             <span class="chart-title">Historique des Menaces</span>
                         </div>
-                        <!-- Filtres par type -->
                         <div class="threat-filter-tabs" id="threat-filter-tabs">
                             <button class="threat-filter-btn active" data-filter="all">
                                 Toutes
@@ -304,8 +281,14 @@
                     </div>
                 </div>
 
-                <div class="threats-alerts-list" id="threats-alerts-list">
-                    <div class="log-empty">Aucune alerte détectée.</div>
+                <div class="threats-alerts-list" id="threats-alerts-list" data-count="0">
+                    <div class="alerts-empty">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M24 14v12M24 32h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <p>Aucune alerte détectée</p>
+                    </div>
                 </div>
             </div>
 
@@ -322,7 +305,6 @@
         </div>
         <div class="config-layout">
 
-            <!-- Modèles de menace actifs -->
             <div class="config-group">
                 <div class="config-group-label">MODÈLES DE DETECTION ACTIFS</div>
                 <div class="config-panel threat-models-info">
@@ -355,7 +337,6 @@
                 </div>
             </div>
 
-            <!-- Paramètres d'inférence -->
             <div class="config-group">
                 <div class="config-group-label">PARAMÈTRES D'INFERENCE</div>
                 <div class="config-panel">
@@ -399,12 +380,11 @@
                                 <span class="toggle-slider"></span>
                             </div>
                         </label>
-                        <p class="form-hint">Désactivé par défaut — ajoute ~40 ms/frame. Activez uniquement si vous avez besoin d'IDs persistants.</p>
+                        <p class="form-hint">Désactivé par défaut — ajoute ~40 ms/frame.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Paramètres caméra -->
             <div class="config-group">
                 <div class="config-group-label">PARAMÈTRES CAMERA</div>
                 <div class="config-panel">
@@ -428,14 +408,10 @@
                 </div>
             </div>
 
-            <!-- ═══════════════════════════════════════
-                 NOTIFICATIONS TELEGRAM
-                 ═══════════════════════════════════════ -->
+            <!-- NOTIFICATIONS TELEGRAM -->
             <div class="config-group">
                 <div class="config-group-label">NOTIFICATIONS À DISTANCE</div>
                 <div class="config-panel notif-panel">
-
-                    <!-- En-tête avec badge statut -->
                     <div class="notif-header">
                         <div class="notif-header-left">
                             <div class="notif-icon">
@@ -450,8 +426,6 @@
                         </div>
                         <span class="notif-status-badge inactive" id="tg-status-badge">INACTIF</span>
                     </div>
-
-                    <!-- Activation -->
                     <div class="form-row">
                         <label class="form-label toggle-label">
                             <span>Activer les notifications Telegram</span>
@@ -461,8 +435,6 @@
                             </div>
                         </label>
                     </div>
-
-                    <!-- Credentials -->
                     <div class="notif-credentials">
                         <div class="form-row">
                             <label class="form-label" for="tg-token">
@@ -471,7 +443,6 @@
                             </label>
                             <input type="password" id="tg-token" class="form-control"
                                    placeholder="123456789:ABCDefGhIJKlmNoPQRstuVWxyZ" disabled>
-                            <p class="form-hint">Créez un bot avec @BotFather sur Telegram et copiez le token ici.</p>
                         </div>
                         <div class="form-row">
                             <label class="form-label" for="tg-chat-id">
@@ -480,60 +451,29 @@
                             </label>
                             <input type="text" id="tg-chat-id" class="form-control"
                                    placeholder="-100123456789 ou 123456789" disabled>
-                            <p class="form-hint">ID de votre compte, groupe ou canal. Préfixe -100 pour les groupes/canaux.</p>
                         </div>
                     </div>
-
-                    <!-- Préférences d'envoi -->
                     <div class="notif-prefs-grid">
                         <div class="notif-pref-title">Contenu envoyé</div>
                         <label class="notif-pref-item">
-                            <div class="toggle-wrap">
-                                <input type="checkbox" id="tg-send-snapshot" checked disabled>
-                                <span class="toggle-slider"></span>
-                            </div>
-                            <span>
-                                <div class="notif-pref-label">Snapshot</div>
-                                <div class="notif-pref-hint">Photo de la frame d'alerte</div>
-                            </span>
+                            <div class="toggle-wrap"><input type="checkbox" id="tg-send-snapshot" checked disabled><span class="toggle-slider"></span></div>
+                            <span><div class="notif-pref-label">Snapshot</div><div class="notif-pref-hint">Photo de la frame d'alerte</div></span>
                         </label>
                         <label class="notif-pref-item">
-                            <div class="toggle-wrap">
-                                <input type="checkbox" id="tg-send-video" checked disabled>
-                                <span class="toggle-slider"></span>
-                            </div>
-                            <span>
-                                <div class="notif-pref-label">Clip vidéo</div>
-                                <div class="notif-pref-hint">Séquence de ~3 s après l'alerte</div>
-                            </span>
+                            <div class="toggle-wrap"><input type="checkbox" id="tg-send-video" checked disabled><span class="toggle-slider"></span></div>
+                            <span><div class="notif-pref-label">Clip vidéo</div><div class="notif-pref-hint">Séquence de ~3 s après l'alerte</div></span>
                         </label>
                         <div class="notif-pref-title" style="margin-top:10px">Types de menaces</div>
                         <label class="notif-pref-item">
-                            <div class="toggle-wrap">
-                                <input type="checkbox" id="tg-notify-violence" checked disabled>
-                                <span class="toggle-slider"></span>
-                            </div>
-                            <span>
-                                <div class="notif-pref-label">Violence</div>
-                                <div class="notif-pref-hint"> Alerte rouge</div>
-                            </span>
+                            <div class="toggle-wrap"><input type="checkbox" id="tg-notify-violence" checked disabled><span class="toggle-slider"></span></div>
+                            <span><div class="notif-pref-label">Violence</div><div class="notif-pref-hint">Alerte rouge</div></span>
                         </label>
                         <label class="notif-pref-item">
-                            <div class="toggle-wrap">
-                                <input type="checkbox" id="tg-notify-fire" checked disabled>
-                                <span class="toggle-slider"></span>
-                            </div>
-                            <span>
-                                <div class="notif-pref-label">Incendie / Fumée</div>
-                                <div class="notif-pref-hint">Alerte orange</div>
-                            </span>
+                            <div class="toggle-wrap"><input type="checkbox" id="tg-notify-fire" checked disabled><span class="toggle-slider"></span></div>
+                            <span><div class="notif-pref-label">Incendie / Fumée</div><div class="notif-pref-hint">Alerte orange</div></span>
                         </label>
                     </div>
-
-                    <!-- Résultat du test -->
                     <div class="notif-test-result" id="tg-test-result" style="display:none"></div>
-
-                    <!-- Actions du panneau -->
                     <div class="notif-actions">
                         <button class="btn btn-ghost" id="btn-test-telegram" disabled>
                             <svg viewBox="0 0 16 16" fill="none">
@@ -548,7 +488,6 @@
                             Sauvegarder
                         </button>
                     </div>
-
                 </div>
             </div>
 
@@ -566,7 +505,6 @@
 
 </main>
 
-<!-- Bouton sortie plein écran -->
 <button class="exit-fs-btn" id="btn-exit-fs">
     <svg viewBox="0 0 16 16" fill="none">
         <path d="M6 2H2v4M10 2h4v4M14 10v4h-4M6 14H2v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -627,11 +565,11 @@
     </div>
 </div>
 
-<!-- ── MODAL AJOUT CAMERA ── -->
+<!-- ── MODAL AJOUT / ÉDITION CAMERA ── -->
 <div class="modal-overlay" id="modal-overlay">
     <div class="modal">
         <div class="modal-header">
-            <h3 class="modal-title">Ajouter une Caméra</h3>
+            <h3 class="modal-title" id="modal-title">Ajouter une Caméra</h3>
             <button class="modal-close" id="modal-close">
                 <svg viewBox="0 0 16 16" fill="none">
                     <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -675,7 +613,7 @@
         </div>
         <div class="modal-footer">
             <button class="btn btn-secondary" id="btn-modal-cancel">Annuler</button>
-            <button class="btn btn-primary"   id="btn-modal-confirm">
+            <button class="btn btn-primary" id="btn-modal-confirm">
                 <svg viewBox="0 0 16 16" fill="none">
                     <path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
