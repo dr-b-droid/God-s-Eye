@@ -8,6 +8,7 @@ import * as tile     from './tile.js';
 import * as Viewer   from '../ui/viewer.js';
 import * as Toast    from '../ui/toast.js';
 import * as Nav      from '../ui/nav.js';
+import * as Modal    from '../ui/modal.js';
 import { nextCamId, syncSeq } from '../core/state.js';
 import { downloadSnapshot }   from '../core/utils.js';
 
@@ -44,7 +45,41 @@ export const add = ({ label, source, sourceType }) => {
     Toast.show('Caméra ajoutée', meta.label, 'info');
 };
 
-// ── Démarrage / Arret ──────────────────────────────────────────────────────
+// ── Édition de la source ───────────────────────────────────────────────────
+export const edit = (camId) => {
+    const meta = state.getCameras().get(camId);
+    if (!meta) return;
+
+    Modal.openEdit(meta, async ({ label, source, sourceType }) => {
+        const wasRunning = meta.running;
+
+        // Arrêt si active
+        if (wasRunning) await stop(camId);
+
+        // Mise à jour des métadonnées
+        meta.label      = label || meta.label;
+        meta.source     = source;
+        meta.sourceType = sourceType;
+
+        // Mise à jour de l'affichage de la tuile
+        tile.updateMeta(camId, meta.label, meta.source, meta.sourceType);
+
+        _persist();
+        Toast.show('Source modifiée', meta.label, 'info');
+
+        // Redémarrage automatique si la caméra était active
+        if (wasRunning) {
+            await start(camId);
+        }
+    });
+};
+
+// ── Expand (pour les liens internes depuis tile.js) ─────────────────────────
+export const expand = (camId) => {
+    Viewer.open(camId);
+};
+
+// ── Démarrage / Arrêt ──────────────────────────────────────────────────────
 export const toggle = (camId) => {
     const meta = state.getCameras().get(camId);
     if (!meta) return;
@@ -55,11 +90,22 @@ export const start = async (camId) => {
     const meta = state.getCameras().get(camId);
     if (!meta || meta.running) return;
 
+    // Animation de chargement
+    tile.setLoading(camId);
+
     try {
         const res = await api.startCamera(camId, meta.source, meta.sourceType);
-        if (!res.success) { Toast.show('Erreur', res.message || 'Démarrage impossible', 'error'); return; }
+        if (!res.success) {
+            tile.setInactive(camId);
+            Toast.show('Erreur', res.message || 'Démarrage impossible', 'error');
+            return;
+        }
     } catch {
-        if (meta.sourceType === 'index') { Toast.show('Erreur', 'Backend inaccessible', 'error'); return; }
+        if (meta.sourceType === 'index') {
+            tile.setInactive(camId);
+            Toast.show('Erreur', 'Backend inaccessible', 'error');
+            return;
+        }
     }
 
     meta.running   = true;
@@ -127,6 +173,7 @@ const _renderTile = (meta) => {
         onRemove:   () => remove(meta.camId),
         onExpand:   () => Viewer.open(meta.camId),
         onSnapshot: () => snapshot(meta.camId),
+        onEdit:     () => edit(meta.camId),
     });
 };
 
@@ -172,5 +219,6 @@ const _showPlaceholder = () => {
             </button>
         </div>`;
     grid?.appendChild(ph);
-    document.getElementById('btn-add-ph')?.addEventListener('click', () => document.getElementById('btn-add-camera')?.click());
+    document.getElementById('btn-add-ph')
+        ?.addEventListener('click', () => document.getElementById('btn-add-camera')?.click());
 };
