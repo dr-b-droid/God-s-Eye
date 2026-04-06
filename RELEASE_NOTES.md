@@ -1,0 +1,1 @@
+This is the release for version 1.0.0 as a pre-release labeled emergency_smart_eye.
