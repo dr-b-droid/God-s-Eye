@@ -1,5 +1,5 @@
 """
-Script de lancement de God's Eye
+Script de lancement de SMART EYE
 """
 import threading
 from api            import create_app
@@ -8,7 +8,7 @@ from core.model_loader import preload_all
 
 def _banner():
     print("\n" + "=" * 60)
-    print("  GOD'S EYE — DETECTION MULTI-MENACES")
+    print("  SMART EYE — DETECTION MULTI-MENACES")
     print("=" * 60)
     print(f"  Modèles  : {MODELS_DIR.resolve()}/")
     print(f"  Menaces  : {THREATS_DIR.resolve()}/")

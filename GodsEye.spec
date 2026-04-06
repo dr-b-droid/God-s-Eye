@@ -5,12 +5,12 @@ a = Analysis(
     ['desktop.py'],
     pathex=[],
     binaries=[],
-    datas=[('templates', 'templates'), ('static', 'static'), ('yolomodels', 'yolomodels')],
-    hiddenimports=['engineio.async_drivers.threading'],
+    datas=[('templates', 'templates'), ('static', 'static'), ('yolomodels', 'yolomodels'), ('GodsEye.ico', '.')],
+    hiddenimports=[],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=['tensorflow', 'sklearn', 'matplotlib', 'jupyter', 'notebook', 'scipy', 'pandas'],
+    excludes=['tensorflow', 'sklearn', 'matplotlib', 'scipy', 'pandas'],
     noarchive=False,
     optimize=0,
 )
@@ -32,6 +32,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon=['GodsEye.ico'],
 )
 coll = COLLECT(
     exe,

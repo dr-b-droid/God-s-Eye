@@ -1,6 +1,7 @@
 """
-splash.py — Splash screen moderne GOD'S EYE
+splash.py — Splash screen moderne SMART EYE
 PyQt5 + QWebEngineView : HTML/CSS complet, animations fluides 60fps.
+Icône GodsEye sur la barre des tâches / ALT+TAB.
 """
 import sys
 import base64
@@ -10,7 +11,27 @@ from pathlib import Path
 from PyQt5.QtWidgets  import QApplication
 from PyQt5.QtWebEngineWidgets import QWebEngineView
 from PyQt5.QtCore     import Qt, pyqtSignal, QObject
-from PyQt5.QtGui      import QColor
+from PyQt5.QtGui      import QColor, QIcon
+
+
+# ── Résolution des assets (dev + exe PyInstaller) ────────────────────────────
+def _asset_dir() -> Path:
+    """Retourne le dossier racine des assets selon le contexte d'exécution."""
+    if getattr(sys, 'frozen', False):
+        # Exécutable PyInstaller : assets copiés à côté du .exe
+        return Path(sys.executable).parent
+    # Mode développement : dossier du script
+    return Path(__file__).parent
+
+
+def _find_asset(*relative_paths: str) -> Path | None:
+    """Cherche un fichier dans plusieurs emplacements possibles."""
+    base = _asset_dir()
+    for rel in relative_paths:
+        p = base / rel
+        if p.exists():
+            return p
+    return None
 
 
 # ── Template HTML embarqué ────────────────────────────────────────────────────
@@ -242,7 +263,7 @@ _HTML = r"""<!DOCTYPE html>
       <img class="logo-img" id="logo" src="data:image/png;base64,LOGO_PLACEHOLDER" alt="">
     </div>
 
-    <div class="title">GOD'S EYE</div>
+    <div class="title">SMART EYE</div>
     <div class="subtitle">MULTI-THREAT SURVEILLANCE SYSTEM</div>
     <div class="sep"></div>
     <div class="version">v1.1.1</div>
@@ -323,6 +344,11 @@ class SplashScreen:
     def _run_qt(self):
         self._app = QApplication.instance() or QApplication(sys.argv)
 
+        # ── Icône GodsEye sur la barre des tâches & ALT+TAB ──────────────────
+        icon = self._load_app_icon()
+        if icon:
+            self._app.setWindowIcon(icon)
+
         self._bridge = _Bridge()
         self._bridge.sig_js.connect(self._exec_js,    Qt.QueuedConnection)
         self._bridge.sig_close.connect(self._app.quit, Qt.QueuedConnection)
@@ -331,6 +357,9 @@ class SplashScreen:
         self._view.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
         self._view.setFixedSize(self.W, self.H)
         self._view.page().setBackgroundColor(QColor(7, 11, 16))
+        self._view.setWindowTitle("SMART EYE")
+        if icon:
+            self._view.setWindowIcon(icon)
 
         # Injecter le logo en base64
         html = _HTML.replace('LOGO_PLACEHOLDER', self._load_logo_b64())
@@ -350,16 +379,22 @@ class SplashScreen:
         if self._view:
             self._view.page().runJavaScript(js)
 
-    # ── Logo ──────────────────────────────────────────────────────────────────
+    # ── Icône application ─────────────────────────────────────────────────────
+
+    @staticmethod
+    def _load_app_icon() -> QIcon | None:
+        """Charge GodsEye.ico depuis les emplacements possibles."""
+        p = _find_asset('GodsEye.ico', 'static/GodsEye.ico')
+        if p:
+            return QIcon(str(p))
+        return None
+
+    # ── Logo splash (PNG base64) ───────────────────────────────────────────────
 
     @staticmethod
     def _load_logo_b64() -> str:
-        candidates = [
-            Path(sys.executable).parent / 'static' / 'logo.png',
-            Path(__file__).parent        / 'static' / 'logo.png',
-            Path(__file__).parent        / 'logo.png',
-        ]
-        for p in candidates:
-            if p.exists():
-                return base64.b64encode(p.read_bytes()).decode()
+        """Charge logo.png et le retourne en base64 pour l'HTML."""
+        p = _find_asset('static/logo.png', 'logo.png')
+        if p:
+            return base64.b64encode(p.read_bytes()).decode()
         return ''

@@ -1,5 +1,5 @@
 """
-desktop.py — Point d'entrée GOD'S EYE
+desktop.py — Point d'entrée SMART EYE
 Splash immédiat (PyQt5 HTML), puis chargements lourds en parallèle.
 """
 
@@ -7,6 +7,15 @@ Splash immédiat (PyQt5 HTML), puis chargements lourds en parallèle.
 import sys
 import threading
 import time
+from pathlib import Path
+
+
+def _asset_dir() -> Path:
+    """Retourne le dossier racine des assets (dev ou exe PyInstaller)."""
+    if getattr(sys, 'frozen', False):
+        return Path(sys.executable).parent
+    return Path(__file__).parent
+
 
 # ── 1. Splash IMMÉDIATEMENT ────────────────────────────────────────────────────
 from splash import SplashScreen
@@ -76,10 +85,8 @@ threading.Thread(target=_load_and_start, daemon=True).start()
 
 # ── 4. Attendre fin splash (thread principal libre) ───────────────────────────
 while splash._ready.is_set() and (not _state['ready']):
-    # Attend que le thread de chargement ait fini et fermé le splash
     time.sleep(0.1)
 
-# Petite sécurité : attendre que QApplication soit bien terminée
 time.sleep(0.3)
 
 if not _state.get('ready'):
@@ -88,13 +95,49 @@ if not _state.get('ready'):
 # ── 5. Lancer PyWebView (thread principal) ─────────────────────────────────────
 import webview
 
+# Résolution de l'icône pour la fenêtre native Windows
+icon_path = _asset_dir() / 'GodsEye.ico'
+icon_str  = str(icon_path) if icon_path.exists() else None
+
 window = webview.create_window(
-    title="GOD'S EYE — Multi-Threat Surveillance",
+    title="SMART EYE — Multi-Threat Surveillance",
     url='http://127.0.0.1:5000/',
     width=1280, height=800,
     min_size=(900, 600),
     resizable=True,
     background_color='#070b10',
 )
-webview.start(debug=False)
+
+# Injection de l'icône via WinAPI après création de la fenêtre (Windows uniquement)
+def _set_win32_icon():
+    """Applique GodsEye.ico à la fenêtre WebView via ctypes (Windows)."""
+    if not icon_str:
+        return
+    try:
+        import ctypes
+        import ctypes.wintypes as wt
+
+        WM_SETICON   = 0x0080
+        ICON_SMALL   = 0
+        ICON_BIG     = 1
+        IMAGE_ICON   = 1
+        LR_LOADFROMFILE = 0x00000010
+
+        LoadImage  = ctypes.windll.user32.LoadImageW
+        SendMessage = ctypes.windll.user32.SendMessageW
+        FindWindow = ctypes.windll.user32.FindWindowW
+
+        hicon = LoadImage(None, icon_str, IMAGE_ICON, 0, 0, LR_LOADFROMFILE)
+        if not hicon:
+            return
+
+        # Cherche la fenêtre WebView par son titre
+        hwnd = FindWindow(None, "SMART EYE — Multi-Threat Surveillance")
+        if hwnd:
+            SendMessage(hwnd, WM_SETICON, ICON_SMALL, hicon)
+            SendMessage(hwnd, WM_SETICON, ICON_BIG,   hicon)
+    except Exception:
+        pass  # Non-bloquant sur plateformes non-Windows
+
+webview.start(debug=False, func=_set_win32_icon)
 sys.exit(0)

@@ -1,5 +1,5 @@
 """
-Client Telegram Bot pour GOD'S EYE.
+Client Telegram Bot pour SMART EYE.
 Fonctions:
   send_alert(alert, snap_path)  — envoie une alerte (texte + snapshot) dans un thread
   send_clip(alert, clip_path)   — envoie le clip vidéo une fois pret
