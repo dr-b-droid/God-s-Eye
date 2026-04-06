@@ -1,100 +1,100 @@
 """
-desktop.py — Point d'entrée GOD'S EYE (application de bureau)
-Lance Flask dans un thread daemon puis ouvre une fenêtre PyWebView.
+desktop.py — Point d'entrée GOD'S EYE
+Splash immédiat (PyQt5 HTML), puis chargements lourds en parallèle.
 """
+
+# ── UNIQUEMENT des imports ultra-légers ici ───────────────────────────────────
+import sys
 import threading
 import time
-import sys
-import webview
 
-from api            import create_app
-from core.config    import MODELS_DIR, THREATS_DIR, CAMERAS_FILE, THREAT_REGISTRY
-from core.model_loader import preload_all
+# ── 1. Splash IMMÉDIATEMENT ────────────────────────────────────────────────────
+from splash import SplashScreen
 
-# ── Configuration de la fenêtre ────────────────────────────────────────────
-WINDOW_TITLE  = "GOD'S EYE — Multi-Threat Surveillance"
-WINDOW_WIDTH  = 1280
-WINDOW_HEIGHT = 800
-FLASK_PORT    = 5000
-FLASK_HOST    = '127.0.0.1'   # local uniquement, pas exposé sur le réseau
+splash = SplashScreen()
+splash.show_async()          # fenêtre visible en < 300 ms
 
+# ── 2. Imports lourds APRÈS que le splash est affiché ─────────────────────────
+def _load_and_start():
+    # Flask
+    splash.set_status('Chargement des modules Flask…', 0.10)
+    from api import create_app
 
-# ── Démarrage Flask ────────────────────────────────────────────────────────
-def _start_flask():
-    """Lance le serveur Flask dans un thread daemon."""
+    # OpenCV + YOLO
+    splash.set_status('Chargement OpenCV & YOLO…', 0.25)
+    from core.config       import MODELS_DIR, THREATS_DIR, CAMERAS_FILE, THREAT_REGISTRY
+    from core.model_loader import preload_all
+
+    # Pré-chargement des modèles en parallèle
+    splash.set_status('Chargement des modèles de détection…', 0.40)
+    model_done = threading.Event()
+    def _load_models():
+        preload_all()
+        model_done.set()
+    threading.Thread(target=_load_models, daemon=True).start()
+
+    # Démarrage Flask
+    splash.set_status('Démarrage du serveur Flask…', 0.60)
     app = create_app()
-    app.run(
-        host=FLASK_HOST,
-        port=FLASK_PORT,
-        debug=False,
-        threaded=True,
-        use_reloader=False,   # IMPORTANT : désactive le reloader en mode desktop
-    )
+    def _run_flask():
+        app.run(host='127.0.0.1', port=5000,
+                debug=False, threaded=True, use_reloader=False)
+    threading.Thread(target=_run_flask, daemon=True).start()
 
-
-def _wait_for_flask(timeout: int = 15) -> bool:
-    """
-    Attend que Flask soit prêt à répondre.
-    Retourne True si prêt, False si timeout dépassé.
-    """
+    # Attente Flask prêt
+    splash.set_status('Initialisation du serveur…', 0.72)
     import urllib.request
-    url = f'http://{FLASK_HOST}:{FLASK_PORT}/'
-    deadline = time.time() + timeout
+    deadline = time.time() + 30
     while time.time() < deadline:
         try:
-            urllib.request.urlopen(url, timeout=1)
-            return True
+            urllib.request.urlopen('http://127.0.0.1:5000/', timeout=1)
+            break
         except Exception:
             time.sleep(0.2)
-    return False
-
-
-# ── Banner console ─────────────────────────────────────────────────────────
-def _banner():
-    print("\n" + "=" * 60)
-    print("  GOD'S EYE — APPLICATION DE BUREAU")
-    print("=" * 60)
-    print(f"  Modèles  : {MODELS_DIR.resolve()}/")
-    print(f"  Menaces  : {THREATS_DIR.resolve()}/")
-    print(f"  Caméras  : {CAMERAS_FILE.resolve()}")
-    for t_type, cfg in THREAT_REGISTRY.items():
-        print(f"  [{t_type.upper():10s}] {cfg['model_file']}")
-    print(f"  Serveur  : http://{FLASK_HOST}:{FLASK_PORT}")
-    print("=" * 60 + "\n")
-
-
-# ── Point d'entrée ─────────────────────────────────────────────────────────
-if __name__ == '__main__':
-    _banner()
-
-    # 1. Pré-chargement des modèles YOLO en arrière-plan
-    threading.Thread(target=preload_all, daemon=True).start()
-
-    # 2. Démarrage de Flask en arrière-plan
-    flask_thread = threading.Thread(target=_start_flask, daemon=True)
-    flask_thread.start()
-
-    # 3. Attente que Flask soit prêt
-    print("[DESKTOP] Démarrage du serveur Flask...")
-    if not _wait_for_flask():
-        print("[ERREUR] Flask n'a pas démarré dans les temps. Abandon.")
+    else:
+        splash.set_status('Erreur : serveur inaccessible.', 1.0)
+        time.sleep(3)
+        splash.close()
         sys.exit(1)
-    print("[DESKTOP] Serveur prêt. Ouverture de la fenêtre...")
 
-    # 4. Ouverture de la fenêtre PyWebView
-    window = webview.create_window(
-        title=WINDOW_TITLE,
-        url=f'http://{FLASK_HOST}:{FLASK_PORT}/',
-        width=WINDOW_WIDTH,
-        height=WINDOW_HEIGHT,
-        min_size=(900, 600),
-        resizable=True,
-        fullscreen=False,
-        background_color='#070b10',   # même couleur que --bg dans style.css
-    )
+    # Attente modèles
+    splash.set_status('Finalisation des modèles…', 0.88)
+    model_done.wait(timeout=60)
 
-    # 5. Lancement de la boucle PyWebView (bloquant jusqu'à fermeture)
-    webview.start(debug=False)
+    # Prêt !
+    splash.set_status("Prêt !  Ouverture de l'interface…", 1.0)
+    time.sleep(0.6)
 
-    print("[DESKTOP] Fenêtre fermée. Arrêt de l'application.")
+    _state['ready'] = True
+    splash.close()
+
+
+_state = {'ready': False}
+
+# ── 3. Lancer le chargement en parallèle ──────────────────────────────────────
+threading.Thread(target=_load_and_start, daemon=True).start()
+
+# ── 4. Attendre fin splash (thread principal libre) ───────────────────────────
+while splash._ready.is_set() and (not _state['ready']):
+    # Attend que le thread de chargement ait fini et fermé le splash
+    time.sleep(0.1)
+
+# Petite sécurité : attendre que QApplication soit bien terminée
+time.sleep(0.3)
+
+if not _state.get('ready'):
     sys.exit(0)
+
+# ── 5. Lancer PyWebView (thread principal) ─────────────────────────────────────
+import webview
+
+window = webview.create_window(
+    title="GOD'S EYE — Multi-Threat Surveillance",
+    url='http://127.0.0.1:5000/',
+    width=1280, height=800,
+    min_size=(900, 600),
+    resizable=True,
+    background_color='#070b10',
+)
+webview.start(debug=False)
+sys.exit(0)

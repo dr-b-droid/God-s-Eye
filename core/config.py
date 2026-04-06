@@ -58,7 +58,7 @@ GLOBAL_CONFIG: dict = {
     'enable_tracking': False,   # désactivé par défaut — tracking ajoute ~40 ms/frame
     'resolution':      [640, 480],
     'fps_limit':       30,
-    'infer_size':      320,     # résolution d'entrée YOLO (320 = x2 plus rapide que 640)
+    'infer_size':      320,     # résolution d'entrée YOLO
     'infer_every':     2,       # inférer 1 frame sur N, afficher toutes les frames
     'jpeg_quality':    75,      # qualité du stream MJPEG
 }
