@@ -188,7 +188,7 @@ export const setActive = (camId, label) => {
         import('./controller.js').then(m => m.expand?.(camId));
     });
 
-    // Mettre à jour le bouton démarrer → arrêter
+    // Mettre à jour le bouton démarrer → arreter
     const btn = document.getElementById(`startbtn-${camId}`);
     if (btn) {
         btn.disabled = false;
@@ -251,7 +251,7 @@ export const updateStats = (camId, fps, threats, startedAt) => {
     }
 };
 
-/** Met à jour le nom et la source affichés dans l'en-tête de la tuile. */
+/** Met à jour le nom et la source affichés dans l'en-tete de la tuile. */
 export const updateMeta = (camId, label, source, sourceType) => {
     const nameEl = document.getElementById(`name-${camId}`);
     const srcEl  = document.getElementById(`source-${camId}`);

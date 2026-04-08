@@ -53,7 +53,7 @@ export const edit = (camId) => {
     Modal.openEdit(meta, async ({ label, source, sourceType }) => {
         const wasRunning = meta.running;
 
-        // Arrêt si active
+        // Arret si active
         if (wasRunning) await stop(camId);
 
         // Mise à jour des métadonnées
@@ -79,7 +79,7 @@ export const expand = (camId) => {
     Viewer.open(camId);
 };
 
-// ── Démarrage / Arrêt ──────────────────────────────────────────────────────
+// ── Démarrage / Arret ──────────────────────────────────────────────────────
 export const toggle = (camId) => {
     const meta = state.getCameras().get(camId);
     if (!meta) return;

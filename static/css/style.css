@@ -2646,10 +2646,6 @@ body.fullscreen .exit-fs-btn {
     }
 }
 
-/* ═══════════════════════════════════════════════════════
-   AJOUTS GODS EYE — À APPENDRE À style.css
-   ═══════════════════════════════════════════════════════ */
-
 /* ─────────────────────────────────────────────
    ANIMATION DE CHARGEMENT CAMÉRA
 ───────────────────────────────────────────── */
@@ -2870,7 +2866,7 @@ body.fullscreen .exit-fs-btn {
     flex-direction: column;
 }
 
-/* En-tête de la carte */
+/* En-tete de la carte */
 .alert-card-header {
     display: flex;
     align-items: center;
@@ -3096,9 +3092,5 @@ body.fullscreen .exit-fs-btn {
     }
 }
 
-/* ── Suppression des anciens styles de .threat-alert-card ───────────────
-   (remplacés par .alert-card)
-   Les règles ci-dessous neutralisent les anciennes classes si elles
-   persistent dans l'HTML mais ne sont plus utilisées dans panel.js.    */
 .threat-alert-card   { display: none !important; }
 .log-empty           { display: none !important; }

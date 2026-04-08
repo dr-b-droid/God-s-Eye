@@ -1,7 +1,7 @@
 """
 splash.py — Splash screen moderne SMART EYE
 PyQt5 + QWebEngineView : HTML/CSS complet, animations fluides 60fps.
-Icône GodsEye sur la barre des tâches / ALT+TAB.
+Icone GodsEye sur la barre des taches / ALT+TAB.
 """
 import sys
 import base64
@@ -18,7 +18,7 @@ from PyQt5.QtGui      import QColor, QIcon
 def _asset_dir() -> Path:
     """Retourne le dossier racine des assets selon le contexte d'exécution."""
     if getattr(sys, 'frozen', False):
-        # Exécutable PyInstaller : assets copiés à côté du .exe
+        # Exécutable PyInstaller : assets copiés à coté du .exe
         return Path(sys.executable).parent
     # Mode développement : dossier du script
     return Path(__file__).parent
@@ -344,7 +344,7 @@ class SplashScreen:
     def _run_qt(self):
         self._app = QApplication.instance() or QApplication(sys.argv)
 
-        # ── Icône GodsEye sur la barre des tâches & ALT+TAB ──────────────────
+        # ── Icone GodsEye sur la barre des taches & ALT+TAB ──────────────────
         icon = self._load_app_icon()
         if icon:
             self._app.setWindowIcon(icon)
@@ -379,7 +379,7 @@ class SplashScreen:
         if self._view:
             self._view.page().runJavaScript(js)
 
-    # ── Icône application ─────────────────────────────────────────────────────
+    # ── Icone application ─────────────────────────────────────────────────────
 
     @staticmethod
     def _load_app_icon() -> QIcon | None:

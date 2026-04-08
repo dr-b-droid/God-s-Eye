@@ -1,6 +1,5 @@
 """
 desktop.py — Point d'entrée SMART EYE
-Splash immédiat (PyQt5 HTML), puis chargements lourds en parallèle.
 """
 
 # ── UNIQUEMENT des imports ultra-légers ici ───────────────────────────────────
@@ -21,7 +20,7 @@ def _asset_dir() -> Path:
 from splash import SplashScreen
 
 splash = SplashScreen()
-splash.show_async()          # fenêtre visible en < 300 ms
+splash.show_async()          
 
 # ── 2. Imports lourds APRÈS que le splash est affiché ─────────────────────────
 def _load_and_start():
@@ -50,7 +49,7 @@ def _load_and_start():
                 debug=False, threaded=True, use_reloader=False)
     threading.Thread(target=_run_flask, daemon=True).start()
 
-    # Attente Flask prêt
+    # Attente Flask pret
     splash.set_status('Initialisation du serveur…', 0.72)
     import urllib.request
     deadline = time.time() + 30
@@ -70,8 +69,8 @@ def _load_and_start():
     splash.set_status('Finalisation des modèles…', 0.88)
     model_done.wait(timeout=60)
 
-    # Prêt !
-    splash.set_status("Prêt !  Ouverture de l'interface…", 1.0)
+    # Pret
+    splash.set_status("Pret !  Ouverture de l'interface…", 1.0)
     time.sleep(0.6)
 
     _state['ready'] = True
@@ -95,7 +94,7 @@ if not _state.get('ready'):
 # ── 5. Lancer PyWebView (thread principal) ─────────────────────────────────────
 import webview
 
-# Résolution de l'icône pour la fenêtre native Windows
+# Résolution de l'icone pour la fenetre native Windows
 icon_path = _asset_dir() / 'GodsEye.ico'
 icon_str  = str(icon_path) if icon_path.exists() else None
 
@@ -108,9 +107,9 @@ window = webview.create_window(
     background_color='#070b10',
 )
 
-# Injection de l'icône via WinAPI après création de la fenêtre (Windows uniquement)
+# Injection de l'icone via WinAPI après création de la fenetre (Windows uniquement)
 def _set_win32_icon():
-    """Applique GodsEye.ico à la fenêtre WebView via ctypes (Windows)."""
+    """Applique GodsEye.ico à la fenetre WebView via ctypes (Windows)."""
     if not icon_str:
         return
     try:
@@ -131,7 +130,7 @@ def _set_win32_icon():
         if not hicon:
             return
 
-        # Cherche la fenêtre WebView par son titre
+        # Cherche la fenetre WebView par son titre
         hwnd = FindWindow(None, "SMART EYE — Multi-Threat Surveillance")
         if hwnd:
             SendMessage(hwnd, WM_SETICON, ICON_SMALL, hicon)

@@ -31,7 +31,7 @@ CFG: dict = {
     'bbox_ratio_standing':   0.65,   # > valeur → potentiellement couché
     'bbox_ratio_lying':      0.82,   # > valeur → clairement couché
 
-    # Vélocité verticale des hanches (px/frame, percentile 75 sur fenêtre)
+    # Vélocité verticale des hanches (px/frame, percentile 75 sur fenetre)
     'velocity_fall_thresh':  14.0,   # seuil bas  → chute lente
     'velocity_fall_strong':  30.0,   # seuil haut → chute rapide
 
@@ -40,10 +40,10 @@ CFG: dict = {
     'still_frames_thresh':   30,     # frames horiz+immobile → "lying_still"
     'miss_frames_max':       40,     # frames absentes → suppression état
 
-    # Immobilité : variance max du centroïde keypoints sur fenêtre glissante
+    # Immobilité : variance max du centroïde keypoints sur fenetre glissante
     'still_variance_max':    7.0,
 
-    # Confiance min d'un keypoint pour être utilisé dans les calculs
+    # Confiance min d'un keypoint pour etre utilisé dans les calculs
     'conf_kp_min':           0.35,
 
     # Cooldowns entre alertes (frames)
@@ -346,7 +346,7 @@ def _visible_centroid(kps: np.ndarray) -> np.ndarray:
 
 
 def _is_still(buf: deque) -> bool:
-    """Vrai si le centroïde n'a quasi pas bougé sur la fenêtre."""
+    """Vrai si le centroïde n'a quasi pas bougé sur la fenetre."""
     if len(buf) < 6:
         return False
     arr = np.asarray(list(buf), dtype=np.float32)
