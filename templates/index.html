@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMART EYE — SystEme de Vidéosurveillance Multi-Menaces</title>
+    <title>SMART EYE — Systeme de Vidéosurveillance Multi-Menaces</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style_additions.css') }}">
 </head>
@@ -11,7 +11,7 @@
 
 <div class="bg-scanlines"></div>
 <div class="bg-vignette"></div>
-<!-- BanniEre d'alErte -->
+<!-- Banniere d'alerte -->
 <div class="threat-banner" id="threat-banner">
     <div class="threat-banner-inner" id="threat-banner-inner">
         <div class="threat-banner-icon" id="threat-banner-icon">
@@ -34,17 +34,7 @@
     <div class="header-inner">
         <div class="logo">
             <div class="logo-mark">
-                <!-- <svg viewBox="0 0 32 32" fill="none">
-                    <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
-                    <circle cx="16" cy="16" r="6"  stroke="currentColor" stroke-width="1.5"/>
-                    <circle cx="16" cy="16" r="2"  fill="currentColor"/>
-                    <line x1="16" y1="2"  x2="16" y2="8"  stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    <line x1="16" y1="24" x2="16" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    <line x1="2"  y1="16" x2="8"  y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    <line x1="24" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg> -->
-                
-                
+                <img src="{{ url_for('static', filename='logo.ico') }}" alt="SMART EYE">
             </div>
             <div class="logo-text">
                 <span class="logo-primary">SMART EYE</span>

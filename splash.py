@@ -43,31 +43,25 @@ _HTML = r"""<!DOCTYPE html>
   * { margin:0; padding:0; box-sizing:border-box; }
 
   body {
-    width:520px; height:320px;
-    background:#070b10;
-    font-family:'Courier New', monospace;
+    width:860px; height:540px;
+    background:radial-gradient(circle at 20% 10%, #0f1b2b 0%, #060d17 42%, #03060d 100%);
+    font-family:'Segoe UI', 'Inter', Arial, sans-serif;
     overflow:hidden;
     display:flex; align-items:center; justify-content:center;
   }
 
-  /* ── Bordure gradient animée ── */
+  /* ── Conteneur principal (sans bordure) ── */
   .card-wrap {
     position:relative;
-    padding:1px; border-radius:14px;
-    background: linear-gradient(135deg,#38bdf8,#0d2a3a,#1e3a5f,#38bdf8);
-    background-size:400% 400%;
-    animation:gradShift 4s ease infinite;
-    width:500px; height:300px;
-  }
-  @keyframes gradShift {
-    0%   { background-position:0% 50%; }
-    50%  { background-position:100% 50%; }
-    100% { background-position:0% 50%; }
+    padding:0; border-radius:22px;
+    background:transparent;
+    width:820px; height:500px;
+    box-shadow:0 32px 100px rgba(1, 8, 16, 0.75);
   }
 
   .card {
-    background:#070b10;
-    border-radius:13px;
+    background:linear-gradient(155deg, rgba(4, 10, 18, 0.99), rgba(2, 6, 12, 0.99));
+    border-radius:21px;
     width:100%; height:100%;
     display:flex; flex-direction:column;
     align-items:center; justify-content:center;
@@ -80,127 +74,51 @@ _HTML = r"""<!DOCTYPE html>
     content:''; position:absolute; inset:0;
     background:repeating-linear-gradient(
       0deg, transparent, transparent 2px,
-      rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px
+      rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px
     );
     pointer-events:none; z-index:1;
   }
 
-  /* Glow radial fond */
-  .bg-glow {
-    position:absolute; top:-20px; left:50%;
-    transform:translateX(-50%);
-    width:280px; height:140px;
-    background:radial-gradient(ellipse, rgba(56,189,248,0.08), transparent 70%);
-    pointer-events:none; z-index:0;
+  .logo-watermark {
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1;
+    pointer-events:none;
+  }
+  .logo-bg {
+    width:760px; height:760px;
+    object-fit:contain;
+    opacity:0.12;
+    filter:grayscale(1) brightness(1.22) contrast(0.9);
+    transform:translateY(-2px);
   }
 
-  /* Coins tech */
-  .corner {
-    position:absolute; width:18px; height:18px;
-    border-color:#38bdf8; border-style:solid; opacity:0.55;
-    z-index:5;
-  }
-  .tl { top:8px; left:8px; border-width:1px 0 0 1px; }
-  .tr { top:8px; right:8px; border-width:1px 1px 0 0; }
-  .bl { bottom:8px; left:8px; border-width:0 0 1px 1px; }
-  .br { bottom:8px; right:8px; border-width:0 1px 1px 0; }
-
-  /* ── Zone logo + anneaux ── */
-  .logo-zone {
-    position:relative;
-    width:130px; height:130px;
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom:8px; z-index:2;
-  }
-
-  /* Anneaux rotatifs */
-  .ring {
-    position:absolute; border-radius:50%;
-    border:1px solid transparent;
-  }
-  .r1 {
-    width:112px; height:112px;
-    border-top-color:#38bdf8; border-right-color:#38bdf8;
-    animation:spin 1.8s linear infinite;
-    filter:drop-shadow(0 0 3px rgba(56,189,248,0.7));
-  }
-  .r2 {
-    width:126px; height:126px;
-    border-bottom-color:rgba(56,189,248,0.45);
-    border-left-color:rgba(56,189,248,0.45);
-    animation:spin 2.8s linear infinite reverse;
-  }
-  .r3 {
-    width:142px; height:142px;
-    border-top-color:rgba(56,189,248,0.18);
-    border-right-color:rgba(56,189,248,0.18);
-    animation:spin 4.2s linear infinite;
-  }
-  @keyframes spin { to { transform:rotate(360deg); } }
-
-  /* Points lumineux sur l'anneau r1 */
-  .dot {
-    position:absolute; width:6px; height:6px;
-    background:#38bdf8; border-radius:50%;
-    box-shadow:0 0 8px 2px rgba(56,189,248,0.9);
-    z-index:3;
-  }
-  .d1 { top:-3px; left:calc(50% - 3px); }
-  .d2 { right:-3px; top:calc(50% - 3px); }
-  .d3 { bottom:-3px; left:calc(50% - 3px); }
-  .d4 { left:-3px; top:calc(50% - 3px); }
-
-  /* Logo image */
-  .logo-img {
-    width:88px; height:88px;
-    object-fit:contain; border-radius:50%;
-    filter:drop-shadow(0 0 14px rgba(56,189,248,0.65));
-    animation:glow 3s ease-in-out infinite;
-    position:relative; z-index:4;
-  }
-  @keyframes glow {
-    0%,100% { filter:drop-shadow(0 0 10px rgba(56,189,248,0.5)); }
-    50%      { filter:drop-shadow(0 0 26px rgba(56,189,248,0.95)); }
-  }
-
-  /* ── Textes ── */
-  .title {
-    font-size:19px; font-weight:bold;
-    color:#e4ecf5; letter-spacing:0.16em;
-    z-index:2;
-    text-shadow:0 0 20px rgba(56,189,248,0.3);
-  }
-  .subtitle {
-    font-size:7.5px; color:#3d5068;
-    letter-spacing:0.24em; margin-top:4px; z-index:2;
-  }
-  .sep {
-    width:180px; height:1px; margin:10px 0 5px;
-    background:linear-gradient(to right, transparent, #3d5068, transparent);
-    z-index:2;
-  }
   .version {
-    font-size:9px; color:#7e95af; z-index:2;
+    font-size:12px; color:#9db4ce; z-index:2;
   }
 
   /* ── Barre de progression ── */
   .prog-wrap {
     position:absolute;
-    bottom:30px; left:36px; right:36px;
-    z-index:3;
+    bottom:40px; left:72px; right:72px;
+    z-index:4;
   }
   .prog-track {
-    width:100%; height:3px;
-    background:rgba(13,42,58,0.8);
-    border-radius:2px; overflow:hidden;
+    width:100%; height:7px;
+    background:rgba(20,37,57,0.82);
+    border-radius:6px; overflow:hidden;
+    border:1px solid rgba(93,181,222,0.20);
   }
   .prog-fill {
     height:100%; width:0%;
     background:linear-gradient(90deg,#0ea5e9,#38bdf8,#7dd3fc);
     background-size:200% 100%;
-    border-radius:2px;
+    border-radius:6px;
     transition:width 0.5s cubic-bezier(0.4,0,0.2,1);
-    box-shadow:0 0 10px rgba(56,189,248,0.7);
+    box-shadow:0 0 14px rgba(93,181,222,0.58);
     animation:barShimmer 1.5s linear infinite;
   }
   @keyframes barShimmer {
@@ -215,58 +133,22 @@ _HTML = r"""<!DOCTYPE html>
   /* Statut */
   .status {
     position:absolute;
-    bottom:12px; left:0; right:0;
+    bottom:16px; left:0; right:0;
     text-align:center;
-    font-size:9px; color:#7e95af;
-    letter-spacing:0.09em; z-index:3;
+    font-size:13px; color:#b2c5d8;
+    letter-spacing:0.07em; z-index:3;
   }
 
-  /* Particules flottantes */
-  .particles { position:absolute; inset:0; z-index:1; pointer-events:none; }
-  .p {
-    position:absolute; width:2px; height:2px;
-    background:#38bdf8; border-radius:50%; opacity:0;
-    animation:float var(--dur) linear infinite;
-    animation-delay:var(--delay);
-    left:var(--x); top:var(--y);
-  }
-  @keyframes float {
-    0%   { opacity:0;   transform:translateY(0); }
-    10%  { opacity:0.6; }
-    90%  { opacity:0.2; }
-    100% { opacity:0;   transform:translateY(-60px); }
-  }
+  /* JetBrains-like: design sobre, sans particules animées */
 </style>
 </head>
 <body>
 <div class="card-wrap">
   <div class="card">
-    <div class="bg-glow"></div>
-    <div class="corner tl"></div>
-    <div class="corner tr"></div>
-    <div class="corner bl"></div>
-    <div class="corner br"></div>
-
-    <!-- Particules -->
-    <div class="particles" id="particles"></div>
-
-    <!-- Logo + anneaux -->
-    <div class="logo-zone">
-      <div class="ring r3"></div>
-      <div class="ring r2"></div>
-      <div class="ring r1">
-        <div class="dot d1"></div>
-        <div class="dot d2"></div>
-        <div class="dot d3"></div>
-        <div class="dot d4"></div>
-      </div>
-      <img class="logo-img" id="logo" src="data:image/png;base64,LOGO_PLACEHOLDER" alt="">
+    <div class="logo-watermark">
+      <img class="logo-bg" src="data:image/png;base64,LOGO_PLACEHOLDER" alt="">
     </div>
 
-    <div class="title">SMART EYE</div>
-    <div class="subtitle">MULTI-THREAT SURVEILLANCE SYSTEM</div>
-    <div class="sep"></div>
-    <div class="version">v1.1.1</div>
 
     <!-- Barre + statut -->
     <div class="prog-wrap">
@@ -279,20 +161,6 @@ _HTML = r"""<!DOCTYPE html>
 </div>
 
 <script>
-// Générer les particules
-(function(){
-  const c = document.getElementById('particles');
-  for(let i=0;i<18;i++){
-    const p = document.createElement('div');
-    p.className = 'p';
-    p.style.setProperty('--x',    (Math.random()*96+2)+'%');
-    p.style.setProperty('--y',    (Math.random()*70+20)+'%');
-    p.style.setProperty('--dur',  (Math.random()*4+3)+'s');
-    p.style.setProperty('--delay',(Math.random()*5)+'s');
-    c.appendChild(p);
-  }
-})();
-
 // Appelé depuis Python via runJavaScript
 function setProgress(pct, text) {
   const bar = document.getElementById('bar');
@@ -312,7 +180,7 @@ class _Bridge(QObject):
 
 
 class SplashScreen:
-    W, H = 520, 320
+    W, H = 860, 540
 
     def __init__(self):
         self._app    = None
