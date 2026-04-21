@@ -2,7 +2,7 @@
   {
     "camId": "CAM-02",
     "label": "tel",
-    "source": "http://10.231.87.70:8080/video",
+    "source": "http://10.193.207.120:8080/video",
     "sourceType": "url"
   },
   {

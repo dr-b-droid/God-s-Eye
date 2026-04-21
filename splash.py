@@ -1,7 +1,5 @@
 """
-splash.py — Splash screen moderne SMART EYE
-PyQt5 + QWebEngineView : HTML/CSS complet, animations fluides 60fps.
-Icone GodsEye sur la barre des taches / ALT+TAB.
+splash.py Splash screen SMART EYE
 """
 import sys
 import base64

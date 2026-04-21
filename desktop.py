@@ -1,11 +1,5 @@
 """
 desktop.py — Point d'entrée SMART EYE
-Splash immédiat (PyQt5 HTML), puis chargements lourds en parallèle.
-
-CORRECTIFS :
-  - Utilise os._exit() pour forcer la sortie du process entier en cas d'erreur
-    (sys.exit() dans un thread daemon ne tue que ce thread → boucle infinie)
-  - _state['error'] permet au thread principal de sortir proprement
 """
 
 import sys
@@ -118,8 +112,6 @@ def _load_and_start():
 threading.Thread(target=_load_and_start, daemon=True).start()
 
 # ── 4. Attendre fin splash (thread principal) ──────────────────────────────────
-# On attend l'etat "ready" ou "error" sans dependre uniquement de splash._ready.
-# Cela evite une sortie prematuree si le thread Qt met un peu de temps.
 startup_deadline = time.time() + 120
 while not _state['ready'] and not _state['error']:
     if time.time() > startup_deadline:
