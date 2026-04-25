@@ -128,7 +128,7 @@ if not _state.get('ready'):
 # ── 5. Lancer PyWebView (thread principal) ─────────────────────────────────────
 import webview
 
-icon_path = _asset_dir() / 'GodsEye.ico'
+icon_path = _asset_dir() / 'logo'
 icon_str  = str(icon_path) if icon_path.exists() else None
 
 window = webview.create_window(

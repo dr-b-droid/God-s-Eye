@@ -250,7 +250,7 @@ class SplashScreen:
     @staticmethod
     def _load_app_icon() -> QIcon | None:
         """Charge GodsEye.ico depuis les emplacements possibles."""
-        p = _find_asset('GodsEye.ico', 'static/GodsEye.ico')
+        p = _find_asset('logo.ico', 'static/logo.ico')
         if p:
             return QIcon(str(p))
         return None
