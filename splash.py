@@ -210,7 +210,7 @@ class SplashScreen:
     def _run_qt(self):
         self._app = QApplication.instance() or QApplication(sys.argv)
 
-        # ── Icone GodsEye sur la barre des taches & ALT+TAB ──────────────────
+        # ── Icone SmartEye sur la barre des taches ──────────────────
         icon = self._load_app_icon()
         if icon:
             self._app.setWindowIcon(icon)
