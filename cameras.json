@@ -14,7 +14,7 @@
   {
     "camId": "CAM-05",
     "label": "tel2",
-    "source": "http://10.171.143.5:8080/video",
+    "source": "http://10.99.213.82:8080/video",
     "sourceType": "url"
   }
 ]

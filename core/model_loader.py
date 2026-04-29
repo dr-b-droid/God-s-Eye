@@ -1,6 +1,6 @@
 """
 Cache partagé des modEles YOLO — thread-safe.
-Cherche d'abord dans yolomodels/, puis laisse ultralytics télécharger.
+Cherche d'abord dans yolomodels/
 """
 import threading
 from ultralytics import YOLO
@@ -12,7 +12,7 @@ _lock  = threading.Lock()
 
 
 def get_model(model_name: str) -> YOLO:
-    """Retourne le modEle YOLO, en le chargeant si nécessaire (thread-safe)."""
+    """Retourne le modEle YOLO, en le chargeant"""
     with _lock:
         if model_name not in _cache:
             candidate = MODELS_DIR / model_name

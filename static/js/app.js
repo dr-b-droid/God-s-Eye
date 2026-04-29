@@ -31,7 +31,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Navigation + horloge
     Nav.init({
-        onTabChange: (tab) => { if (tab === 'stats') Charts.refresh(); },
+        onTabChange: (tab) => {
+            if (tab === 'stats') {
+                Charts.startAutoRefresh(3000);  
+            } else {
+                Charts.stopAutoRefresh();        
+            }
+        },
     });
 
     // Visionneuse plein écran
@@ -74,8 +80,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     TelegramCfg.init();
     await TelegramCfg.load();
 
-    // Charts (initialisés APRES que Chart.js est chargé via CDN)
-    Charts.init();
+    Charts.ensureInit();
+
+    Settings.init();
+    await Settings.load();
+    TelegramCfg.init();
+    await TelegramCfg.load();
 
     // Démarrer les pollings
     CamPoller.start(({ avgFps }) => {

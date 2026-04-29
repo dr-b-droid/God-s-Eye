@@ -1,8 +1,4 @@
 @echo off
-REM ═══════════════════════════════════════════════════════════════════
-REM  compil.bat — Compilation SMART EYE en .exe
-REM  Prérequis : activer venv_godseye avant de lancer ce script
-REM ═══════════════════════════════════════════════════════════════════
 
 echo.
 echo  [CHECK] Verification des assets requis...
@@ -19,7 +15,6 @@ echo  [OK] Tous les assets sont presents.
 echo.
 echo  [BUILD] Lancement PyInstaller...
 echo.
-REM NOTE: ne pas inserer de lignes REM dans la commande multi-lignes PyInstaller.
 
 set "VENV_PY=%CD%\venv_godseye\Scripts\python.exe"
 set "USE_VENV_PYI=0"

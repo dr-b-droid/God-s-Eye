@@ -8,6 +8,8 @@ from core.config    import THREAT_REGISTRY, GLOBAL_CONFIG
 from core.inference import run_parallel
 from camera.annotator import annotate
 from threats import alerts as threat_alerts
+from camera.smoother import DetectionSmoother
+
 
 
 class CameraInstance:
@@ -53,6 +55,7 @@ class CameraInstance:
             for t in THREAT_REGISTRY
         }
 
+        self._smoother = DetectionSmoother(window=5, threshold=3)
     # ── Démarrage ──────────────────────────────────────────────────────────────
     def start(self) -> dict:
         with self._lock:
@@ -117,9 +120,13 @@ class CameraInstance:
                 # ── Inférence parallEle ────────────────────────────────────────
                 if frame_idx % infer_every == 0:
                     results = run_parallel(frame)
-                    annotated, threat_info, all_dets, any_threat = annotate(
-                        frame, results, self.cam_id, self.stats['fps']
-                    )
+                    annotated, threat_info, all_dets, _ = annotate(frame, results, self.cam_id, self.stats['fps'])
+                    #Appliquer le lissage avant de déclencher
+                    for t_type, info in threat_info.items():
+                        info['detected'] = self._smoother.update(
+                            t_type, info['detected']
+                        )
+                    any_threat = any(v['detected'] for v in threat_info.values())
                     self._last_annotated = annotated
 
                     # Mise à jour des stats
