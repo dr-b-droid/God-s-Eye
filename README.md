@@ -68,11 +68,11 @@ Il fonctionne comme **application de bureau** (fenêtre native avec écran de d�
 
 | Tableau de bord | Détection d'une menace |
 |:---:|:---:|
-| ![Tableau de bord](docs/screenshots/dashboard.png) | ![Détection](docs/screenshots/detection.png) |
+| ![Tableau de bord](docs/dashboard.png) | ![Détection](docs/threat.png) |
 | **Analytiques et historique** | **Configuration** |
-| ![Analytiques](docs/screenshots/analytics.png) | ![Configuration](docs/screenshots/configuration.png) |
+| ![Analytiques](docs/alerts.png) | ![Configuration](docs/configuration.png) |
 | **Écran de démarrage** | **Alerte Telegram** |
-| ![Écran de démarrage](docs/screenshots/splash.png) | ![Alerte Telegram](docs/screenshots/telegram.png) |
+| ![Écran de démarrage](docs/start_screen.png) | ![Alerte Telegram](docs/telegram.png) |
 
 ## Fonctionnement
 
