@@ -82,7 +82,7 @@ def _load_and_start():
             splash.close()
             time.sleep(0.5)
             _state['error'] = True
-            os._exit(1)          # ← force la sortie du process entier
+            os._exit(1)          # force la sortie du process entier
             return
 
         # Attente modèles (60 s max — on continue même si timeout)

@@ -1,20 +1,14 @@
 [
   {
-    "camId": "CAM-02",
+    "camId": "CAM-06",
     "label": "tel",
-    "source": "http://10.193.207.120:8080/video",
+    "source": "http://192.168.1.182:8080/video",
     "sourceType": "url"
   },
   {
-    "camId": "CAM-03",
-    "label": "CAM-03",
+    "camId": "CAM-07",
+    "label": "o",
     "source": 0,
     "sourceType": "index"
-  },
-  {
-    "camId": "CAM-05",
-    "label": "tel2",
-    "source": "http://10.99.213.82:8080/video",
-    "sourceType": "url"
   }
 ]
